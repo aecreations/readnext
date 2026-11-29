@@ -483,7 +483,7 @@
   },
 
   "aboutBtn": {
-    "message": "About…",
+    "message": "About",
     "description": "Button label for showing the About dialog in extension preferences page"
   },
 
