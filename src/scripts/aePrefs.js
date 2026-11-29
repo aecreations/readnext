@@ -35,6 +35,7 @@ let aePrefs = {
     autoUpdateUnreadFilter: true,
     defDlgBtnFollowsFocus: false,
     isKauaiVerUp: true,
+    useAccentColor: null,
 
     // Applicable to Google Drive file host.
     syncFileID: null,
@@ -181,6 +182,18 @@ let aePrefs = {
 
     // Remove deprecated prefs
     await this._removePrefs(aPrefs, ["readingListSliceLength"]);
+  },
+
+  hasKawaiPrefs(aPrefs) {
+    // Version 2.0
+    return ("useAccentColor" in aPrefs);
+  },
+
+  async setKawaiPrefs(aPrefs) {
+    let prefs = {
+      useAccentColor: null,
+    };
+    await this._addPrefs(aPrefs, prefs);
   },
 
 

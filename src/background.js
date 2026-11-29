@@ -149,6 +149,11 @@ void async function ()
     await aePrefs.setKauaiPrefs(prefs);
   }
 
+  if (! aePrefs.hasKawaiPrefs(prefs)) {
+    log("Initializing 2.0 user preferences.");
+    await aePrefs.setKawaiPrefs(prefs);
+  }
+
   init(prefs);
 }();
 
@@ -166,6 +171,11 @@ async function init(aPrefs)
   let prefsStrKey = "mnuPrefs";
   if (platform.os == "win") {
     prefsStrKey = "mnuPrefsWin";
+  }
+
+  // Turn on Firefox Nova accent colors on Firefox 157 and newer.
+  if (aeVersionCmp(brws.version, "157.0") >= 0 && aPrefs.useAccentColor === null) {
+    await aePrefs.setPrefs({useAccentColor: true});
   }
 
   aeReadingList.init();
