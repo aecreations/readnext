@@ -27,6 +27,10 @@
     --color-hyperlink: var(--accent-color);
     --color-hyperlink-active: #210340;
     --color-hyperlink-underline: #AD8DF0;
+
+    /* Reading list sidebar */
+    --color-bkmk-hover-bkgd: #C8B2F6;
+    --color-bkmk-active-bkgd: #AD8DF0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -44,6 +48,10 @@
         --color-hyperlink: #C8B2F6;
         --color-hyperlink-active: #EBDFFA;
         --color-hyperlink-underline: #AD8DF0;
+
+        /* Reading list sidebar */
+        --color-bkmk-hover-bkgd: #7543E3;
+        --color-bkmk-active-bkgd: #9168E9;
     }
 }
 

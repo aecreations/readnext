@@ -491,6 +491,9 @@ $(async () => {
     "add-link-dk.svg"
   );
 
+  aeVisual.enableAccentColor(gPrefs.useAccentColor);
+  document.body.dataset.nova = gPrefs.useAccentColor;
+
   aeInterxn.suppressBrowserContextMenu();
   if (gPrefs.defDlgBtnFollowsFocus) {
     aeInterxn.initDialogButtonFocusHandlers();
