@@ -4,6 +4,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+"use strict";
+
+
 const TOOLBAR_HEIGHT = 28;
 
 let gOS;
@@ -1226,6 +1229,11 @@ function initContextMenu()
   $.contextMenu({
     selector: "#scroll-content:not(:has(.welcome-banner))",
     className: "default-cxt-menu",
+
+    animation: {
+      hide: "fadeOut",
+      animateOnReopen: false
+    },
 
     events: {
       activated(aOptions)
