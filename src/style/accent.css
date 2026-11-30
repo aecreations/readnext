@@ -31,6 +31,17 @@
     /* Reading list sidebar */
     --color-bkmk-hover-bkgd: #C8B2F6;
     --color-bkmk-active-bkgd: #AD8DF0;
+
+    /* Chooser widget in extension preferences page */
+    --color-chooser-icon: #f1e7f8;
+    --color-chooser-icon-border: #c8b2f6;
+    --color-chooser-selected-icon: #ffeafe;
+    --color-chooser-selected-icon-border: #AD8DF0;
+    --color-chooser-active-icon: #c8b2f6;
+    --color-chooser-active-icon-border: var(--color-chooser-selected-icon-border);
+    --color-chooser-deselected-icon-border: var(--accent-color-focus-outline);
+    --color-chooser-focused-border: var(--accent-color-btn-focus-outline);
+    --color-chooser-focused-shadow: var(--accent-color-focus-outline);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -52,6 +63,16 @@
         /* Reading list sidebar */
         --color-bkmk-hover-bkgd: #7543E3;
         --color-bkmk-active-bkgd: #9168E9;
+
+        /* Chooser widget */
+        --color-chooser-bkgd: var(--color-bkgd);
+        --color-chooser-icon: #7543E3;
+        --color-chooser-icon-border: #3a0f6e;
+        --color-chooser-selected-icon: #9168e9;
+        --color-chooser-selected-icon-border: #7543E3;
+        --color-chooser-active-icon: #AD8DF0;
+        --color-chooser-active-icon-border: #9168E9;
+        --color-chooser-deselected-icon-border: #6132BC;
     }
 }
 

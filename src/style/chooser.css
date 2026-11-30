@@ -16,19 +16,21 @@
     --color-chooser-active-icon: #abdfff;
     --color-chooser-active-icon-border: #84c6ff;
     --color-chooser-deselected-icon-border: #abdfff;
+    --color-chooser-focused-border: #0a84ff;
+    --color-chooser-focused-shadow: #61b5ffbf;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-	--color-chooser-border: #4a4a4f;
-	--color-chooser-bkgd: #202023;
-	--color-chooser-icon-border: #0062fa;
-	--color-chooser-selected-icon: #27415e;
-	--color-chooser-selected-icon-border: #3f94ff;
-	--color-chooser-icon: transparent;
-	--color-chooser-active-icon: transparent;
-	--color-chooser-active-icon-border: #0062fa;
-	--color-chooser-deselected-icon-border: #0041a4;
+        --color-chooser-border: #4a4a4f;
+        --color-chooser-bkgd: #202023;
+        --color-chooser-icon-border: #0062fa;
+        --color-chooser-selected-icon: #27415e;
+        --color-chooser-selected-icon-border: #3f94ff;
+        --color-chooser-icon: transparent;
+        --color-chooser-active-icon: transparent;
+        --color-chooser-active-icon-border: #0062fa;
+        --color-chooser-deselected-icon-border: #0041a4;
     }
 }
 
@@ -45,8 +47,8 @@
 }
 
 .ae-chooser.focus {
-    border-color: #0a84ff;
-    box-shadow: 0 0 0 2px #61b5ffbf;
+    border-color: var(--color-chooser-focused-border);
+    box-shadow: 0 0 0 2px var(--color-chooser-focused-shadow);
     transition-duration: 250ms;
     transition-property: box-shadow;
 }

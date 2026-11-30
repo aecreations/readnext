@@ -4,6 +4,10 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+"use strict";
+
+
+const CHG_ACCENT_COLOR_DELAY_MS = 500;
 
 let gIsInitialized = false;
 let gDialogs = {};
@@ -12,7 +16,12 @@ let gTabID;
 
 // Page initialization
 $(async () => {
-  let {os} = await browser.runtime.getPlatformInfo();
+  let [brws, platform] = await Promise.all([
+    browser.runtime.getBrowserInfo(),
+    browser.runtime.getPlatformInfo(),
+  ]);
+
+  let os = platform.os;
   aeExtensionPage.init(os);
   aeInterxn.init(os);
   aeVisual.init(os);
@@ -65,6 +74,25 @@ $(async () => {
     aePrefs.setPrefs({showCxtMenu: aEvent.target.checked});
   });
 
+  // Firefox Nova accent colors on Firefox 157 and newer.
+  $("#use-nova-colors").prop("checked", prefs.useAccentColor).on("click", aEvent => {
+    let useAccentColor = aEvent.target.checked;
+    aePrefs.setPrefs({useAccentColor});
+    setTimeout(() => {
+      toggleAccentColor(useAccentColor);
+      browser.runtime.sendMessage({
+        msgID: "toggle-accent-color",
+        isEnabled: useAccentColor,
+      });
+    }, CHG_ACCENT_COLOR_DELAY_MS);
+  });
+  if (aeVersionCmp(brws.version, "157.0") >= 0) {
+    $("#use-nova-colors-opt").show();
+  }
+  else {
+    $("#use-nova-colors-opt").hide();
+  }
+
   $("#close-tab-after-add").prop("checked", prefs.closeTabAfterAdd).on("click", aEvent => {
     aePrefs.setPrefs({closeTabAfterAdd: aEvent.target.checked});
   });
@@ -96,6 +124,7 @@ $(async () => {
     "dropbox.svg",
     "success.svg"
   );
+  toggleAccentColor(prefs.useAccentColor);
   gIsInitialized = true;
 
   // Check if the cloud file host connection wizard should be opened automatically.
@@ -503,6 +532,13 @@ async function revokeGoogleDriveAccess()
     console.error(e);
     alert(browser.i18n.getMessage("wizGoogDrvRevokErr"));
   }
+}
+
+
+function toggleAccentColor(aIsEnabled)
+{
+  aeVisual.enableAccentColor(aIsEnabled);
+  document.body.dataset.nova = aIsEnabled;
 }
 
 

@@ -422,6 +422,11 @@
     "description": "Checkbox option in the extension preferences page"
   },
 
+  "prefUseNova": {
+    "message": "Use Firefox accent color",
+    "description": "Checkbox option in the extension preferences page"
+  },
+
   "prefAutoDel": {
     "message": "Delete link when read",
     "description": "Checkbox option in the extension preferences page"
