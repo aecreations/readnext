@@ -39,6 +39,8 @@ let aePrefs = {
     defDlgBtnFollowsFocus: false,
     isKauaiVerUp: true,
     useAccentColor: null,
+    saveFilter: true,
+    filter: aeConst.FILTER_ALL,
 
     // Applicable to Google Drive file host.
     syncFileID: null,
@@ -189,12 +191,14 @@ let aePrefs = {
 
   hasKawaiPrefs(aPrefs) {
     // Version 2.0
-    return ("useAccentColor" in aPrefs);
+    return ("saveFilter" in aPrefs);
   },
 
   async setKawaiPrefs(aPrefs) {
     let prefs = {
       useAccentColor: null,
+      saveFilter: true,
+      filter: aeConst.FILTER_ALL,
     };
     await this._addPrefs(aPrefs, prefs);
   },

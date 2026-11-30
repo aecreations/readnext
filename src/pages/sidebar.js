@@ -172,10 +172,7 @@ let gCmd = {
 
 
 let gReadingListFilter = {
-  ALL: 0,
-  UNREAD: 1,
-  
-  _filter: 0,
+  _filter: aeConst.FILTER_ALL,
 
   getSelectedFilter()
   {
@@ -190,7 +187,7 @@ let gReadingListFilter = {
 
     this._filter = aFilter;
 
-    if (this._filter == this.UNREAD && gSearchBox.isSearchInProgress()) {
+    if (this._filter == aeConst.FILTER_UNREAD && gSearchBox.isSearchInProgress()) {
       let srchBkmk = await browser.runtime.sendMessage({
         id: "search-bookmarks",
         searchTerms: gSearchBox.getSearchText(),
@@ -208,14 +205,14 @@ let gReadingListFilter = {
     }
     
     let bkmks = await gCmd.getBookmarks();
-    await rebuildReadingList(bkmks, aFilter == this.UNREAD);
+    await rebuildReadingList(bkmks, aFilter == aeConst.FILTER_UNREAD);
 
     if (bkmks.length == 0) {
       toggleSearchBar(false);
       toggleEmptyMsg(true);
     }
     else {
-      if (aFilter == this.UNREAD && isReadingListEmpty() && !isNotFoundMsgVisible()) {
+      if (aFilter == aeConst.FILTER_UNREAD && isReadingListEmpty() && !isNotFoundMsgVisible()) {
         toggleNoUnreadMsg(true);
       }
     }
@@ -364,7 +361,7 @@ let gSearchBox = {
       searchTerms: $("#search-box").val(),
     });
 
-    let unreadOnly = gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD;
+    let unreadOnly = gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD;
     if (unreadOnly) {
       srchResults = srchResults.filter(aItem => aItem.unread);
     }
@@ -417,7 +414,7 @@ let gSearchBox = {
       return;
     }
 
-    let unreadOnly = gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD;
+    let unreadOnly = gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD;
     if (unreadOnly) {
       let unreadBkmks = bkmks.filter(aBkmk => aBkmk.unread);
       if (unreadBkmks.length == 0) {
@@ -459,6 +456,21 @@ $(async () => {
   gPrefersColorSchemeMedQry.addEventListener("change", handlePrefersColorSchemeChange);
   addReadingListItem.isDarkMode = gPrefersColorSchemeMedQry.matches;
 
+  let recentFilter;
+  if (gPrefs.saveFilter) {
+    recentFilter = gPrefs.filter;
+    $("#filter-all, #filter-unread").prop("checked", false);
+    if (recentFilter == aeConst.FILTER_UNREAD) {
+      $("#filter-unread").prop("checked", true);
+    }
+    else {
+      $("#filter-all").prop("checked", true);
+    }
+  }
+  else {
+    $("#filter-all").prop("checked", true);
+  }
+
   try {
     await initReadingList();
   }
@@ -468,7 +480,20 @@ $(async () => {
     return;
   }
 
-  initAddLinkBtn();
+  if (gPrefs.saveFilter) {
+    if (gPrefs.syncEnabled) {
+      // Put the following in a timeout handler to allow the sync progress bar
+      // to appear.
+      setTimeout(async () => {
+        await gReadingListFilter.setFilter(recentFilter);
+      }, 100);
+    }
+    else {
+      await gReadingListFilter.setFilter(recentFilter);
+    }
+  }
+
+  await initAddLinkBtn();
   initContextMenu.showManualSync = gPrefs.syncEnabled;
   initContextMenu.showOpenInPrivBrws = await browser.extension.isAllowedIncognitoAccess();
   initContextMenu();
@@ -684,7 +709,7 @@ function removeReadingListItem(aBookmarkID)
   bkmkElt.fadeOut(800, function () {
     this.remove();
     if (isReadingListEmpty()) {
-      if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD) {
+      if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD) {
         gSearchBox.reset();
       }
       else {
@@ -774,7 +799,7 @@ async function markAsRead(aBookmarkID, aIsRead)
     listItem.removeClass(cls);
     listItem.attr("data-unread", false);
 
-    if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD
+    if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD
         && gPrefs.autoUpdateUnreadFilter) {
       listItem.fadeOut(200, async () => {
         let numUnreadItems = $("#reading-list").children().filter(":visible").length;
@@ -801,12 +826,12 @@ async function markAsRead(aBookmarkID, aIsRead)
   else {
     // Item was marked as unread.
     let selectedFilter = gReadingListFilter.getSelectedFilter();
-    if (selectedFilter == gReadingListFilter.UNREAD && gPrefs.autoUpdateUnreadFilter) {
+    if (selectedFilter == aeConst.FILTER_UNREAD && gPrefs.autoUpdateUnreadFilter) {
       toggleNoUnreadMsg(false);
       toggleNotFoundMsg(false);
 
       let bkmks = await gCmd.getBookmarks();
-      await rebuildReadingList(bkmks, selectedFilter == gReadingListFilter.UNREAD);
+      await rebuildReadingList(bkmks, selectedFilter == aeConst.FILTER_UNREAD);
 
       if (gSearchBox.isSearchInProgress()) {
         gSearchBox.updateSearch();
@@ -1175,7 +1200,7 @@ function initDialogs()
     $("#cmd-mark-unread").text(unreadLabel);
 
     // Initial checked item
-    if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD) {
+    if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD) {
       $("#cmd-show-all").removeClass("context-menu-icon-checked");
       $("#cmd-show-unread").addClass("context-menu-icon-checked");
     }
@@ -1261,7 +1286,7 @@ function initContextMenu()
         },
         icon(aOpt, aItemElement, aItemKey, aItem) {
           aItemElement.removeClass("context-menu-icon-checked")
-          if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.ALL) {
+          if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_ALL) {
             return "context-menu-icon-checked";
           }
         },
@@ -1274,7 +1299,7 @@ function initContextMenu()
         },
         icon(aOpt, aItemElement, aItemKey, aItem) {
           aItemElement.removeClass("context-menu-icon-checked")
-          if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD) {
+          if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD) {
             return "context-menu-icon-checked";
           }
         },
@@ -1425,7 +1450,7 @@ function initContextMenu()
         },
         icon(aOpt, aItemElement, aItemKey, aItem) {
           aItemElement.removeClass("context-menu-icon-checked")
-          if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.ALL) {
+          if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_ALL) {
             return "context-menu-icon-checked";
           }
         },
@@ -1438,7 +1463,7 @@ function initContextMenu()
         },
         icon(aOpt, aItemElement, aItemKey, aItem) {
           aItemElement.removeClass("context-menu-icon-checked")
-          if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD) {
+          if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD) {
             return "context-menu-icon-checked";
           }
         },
@@ -1495,7 +1520,7 @@ async function handlePrefersColorSchemeChange(aMediaQuery)
 {
   let bkmks = await gCmd.getBookmarks();
   if (bkmks.length > 0) {
-    let unreadOnly = gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD;
+    let unreadOnly = gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD;
     await rebuildReadingList(bkmks, unreadOnly);
   }
 }
@@ -1607,9 +1632,14 @@ function toggleSearchBar(aIsVisible)
 }
 
 
-function handleFilterSelection(aEvent)
+async function handleFilterSelection(aEvent)
 {
-  gReadingListFilter.setFilter(aEvent.target.value);
+  let filter = aEvent.target.value;
+  await gReadingListFilter.setFilter(filter);
+
+  if (gPrefs.saveFilter) {
+    await aePrefs.setPrefs({filter});
+  }
 }
 
 
@@ -1939,7 +1969,7 @@ browser.runtime.onMessage.addListener(aMessage => {
 
     if (aMessage.bookmarks.length == 0) {
       toggleSearchBar(false);
-      if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD) {
+      if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD) {
         gSearchBox.reset();
       }
       else {
@@ -1951,7 +1981,7 @@ browser.runtime.onMessage.addListener(aMessage => {
       break;
     }
 
-    let unreadOnly = gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD;
+    let unreadOnly = gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD;
     rebuildReadingList(aMessage.bookmarks, unreadOnly);
     break;
 
