@@ -1264,7 +1264,7 @@ function initContextMenu(aContextualIdentities)
   {
     gContainerTabPicker.init(this, aContextualIdentities);
 
-    this.on("click", aEvent => {
+    this.on("click", "li", aEvent => {
       let btn = aEvent.target;
       if (btn.tagName == "IMG") {
         btn = aEvent.target.parentNode;
