@@ -12,6 +12,10 @@ let gVerUpdateType = null;
 let gShowUpdateBanner = false;
 let gAutoOpenConnectWiz = false;
 
+// For the browser context menu.
+let gLastMenuInstID = 0;
+let gNextMenuInstID = 1;
+
 let gFileHostReauthorizer = {
   async showPrompts()
   {
@@ -1192,6 +1196,24 @@ browser.menus.onClicked.addListener(async (aInfo, aTab) => {
     await pushLocalChanges();
   }
   catch {}
+});
+
+
+browser.menus.onShown.addListener(async (aInfo, aTab) => {
+  let menuInstID = gNextMenuInstID++;
+  gLastMenuInstID = menuInstID;
+
+  let showCxtMenu = await aePrefs.getPref("showCxtMenu");
+  if (menuInstID != gLastMenuInstID) {
+    return;
+  }
+
+  if (showCxtMenu) {
+    let enabled = isSupportedURL(aTab.url);
+    browser.menus.update("ae-readnext-add-bkmk", {enabled});
+    browser.menus.update("ae-readnext-add-bkmk-for-link", {enabled});
+    browser.menus.refresh();
+  }
 });
 
 
