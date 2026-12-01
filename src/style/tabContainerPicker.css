@@ -41,9 +41,67 @@
 }
 
 .ae-cntr-tab-picker-mnu .container-tab-btn:hover {
-    background-color: var(--color-cxtmenu-menuitem-hover-bkgd);
+    padding: 2px 3px;
+    border: 2px solid black; /* Will be replaced by filter below. */
 }
 
 .ae-cntr-tab-picker-mnu .container-tab-btn:active {
-    background-color: var(--color-cxtmenu-menuitem-active-bkgd);
+    padding: 2px 3px;
+    border: 2px solid black; /* Ditto. */
+    filter: contrast(0%);  /* Changes color to grey. */
+}
+
+/* Setting container tab icon colors using filters. Color values taken from the
+   predefined container colors as shown in Firefox Settings, and filter values
+   are computed from this online tool: https://codepen.io/sosuke/pen/Pjoqqp
+   See also: https://stackoverflow.com/questions/22252472/how-can-i-change-the-color-of-an-svg-element
+ */
+.container-tab-btn.cntr-color-gray {
+    /* #808080 */
+    filter: invert(52%) sepia(13%) saturate(22%) hue-rotate(323deg) brightness(94%) contrast(90%);
+}
+
+.container-tab-btn.cntr-color-yellow {
+    /* #F5A911 */
+    filter: invert(79%) sepia(45%) saturate(4044%) hue-rotate(355deg) brightness(101%) contrast(92%);
+}
+
+.container-tab-btn.cntr-color-orange {
+    /* #F4682A */
+    filter: invert(52%) sepia(71%) saturate(2623%) hue-rotate(342deg) brightness(97%) contrast(97%);
+}
+
+.container-tab-btn.cntr-color-red {
+    /* #EE5670 */
+    filter: invert(44%) sepia(84%) saturate(1556%) hue-rotate(318deg) brightness(97%) contrast(93%);
+}
+
+.container-tab-btn.cntr-color-pink {
+    /* #DC54C0 */
+    filter: invert(65%) sepia(64%) saturate(4985%) hue-rotate(283deg) brightness(91%) contrast(88%);
+}
+
+.container-tab-btn.cntr-color-purple {
+    /* #B964EA */
+    filter: invert(68%) sepia(64%) saturate(6247%) hue-rotate(242deg) brightness(97%) contrast(88%);
+}
+
+.container-tab-btn.cntr-color-violet {
+    /* #774EDD */
+    filter: invert(40%) sepia(94%) saturate(3895%) hue-rotate(241deg) brightness(90%) contrast(93%);
+}
+
+.container-tab-btn.cntr-color-blue {
+    /* #455EE6 */
+    filter: invert(45%) sepia(73%) saturate(5107%) hue-rotate(221deg) brightness(91%) contrast(98%);
+}
+
+.container-tab-btn.cntr-color-cyan {
+    /* #15A2C7 */
+    filter: invert(47%) sepia(92%) saturate(415%) hue-rotate(145deg) brightness(94%) contrast(98%);
+}
+
+.container-tab-btn.cntr-color-green {
+    /* #048465 */
+    filter: invert(29%) sepia(68%) saturate(1547%) hue-rotate(138deg) brightness(98%) contrast(97%);
 }

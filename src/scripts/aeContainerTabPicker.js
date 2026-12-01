@@ -29,7 +29,7 @@ class aeContainerTabPicker
 
     for (let identity of aContextualIdentities) {
       let li = document.createElement("li");
-      li.className = "container-tab-btn";
+      li.classList.add("container-tab-btn", `cntr-color-${identity.color}`);
       li.title = identity.name;
       li.dataset.cntrName = identity.name;
       li.dataset.cntrColor = identity.color;
