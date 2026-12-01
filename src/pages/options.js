@@ -81,7 +81,7 @@ $(async () => {
     setTimeout(() => {
       toggleAccentColor(useAccentColor);
       browser.runtime.sendMessage({
-        msgID: "toggle-accent-color",
+        id: "toggle-accent-color",
         isEnabled: useAccentColor,
       });
     }, CHG_ACCENT_COLOR_DELAY_MS);

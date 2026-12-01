@@ -528,8 +528,7 @@ $(async () => {
     "add-link-dk.svg"
   );
 
-  aeVisual.enableAccentColor(gPrefs.useAccentColor);
-  document.body.dataset.nova = gPrefs.useAccentColor;
+  toggleAccentColor(gPrefs.useAccentColor);
 
   aeInterxn.suppressBrowserContextMenu();
   if (gPrefs.defDlgBtnFollowsFocus) {
@@ -1969,6 +1968,13 @@ async function updateContainerTabPicker()
 }
 
 
+function toggleAccentColor(aIsEnabled)
+{
+  aeVisual.enableAccentColor(aIsEnabled);
+  document.body.dataset.nova = aIsEnabled;
+}
+
+
 //
 // Event handlers
 //
@@ -2105,6 +2111,10 @@ browser.runtime.onMessage.addListener(aMessage => {
 
   case "whats-new-pg-opened":
     hideMessageBar("#upgrade-msgbar");
+    break;
+
+  case "toggle-accent-color":
+    toggleAccentColor(aMessage.isEnabled);
     break;
 
   default:
