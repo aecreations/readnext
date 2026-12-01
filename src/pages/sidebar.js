@@ -16,6 +16,7 @@ let gCustomizeDlg, gRenameDlg, gRenameOtherWndMsgBox, gKeybdCxtMenu;
 let gKeybSelectedIdx = null;
 let gPrefersColorSchemeMedQry;
 let gMsgBarTimerID = null;
+let gContainerTabPicker = new aeContainerTabPicker("cxtmenu-cntr-tab-picker");
 
 // Sidebar actions
 let gCmd = {
@@ -31,10 +32,15 @@ let gCmd = {
     });
   },
 
-  openInNewTab(aBookmarkID, aURL)
+  openInNewTab(aBookmarkID, aURL, aCookieStoreID=null)
   {
     let url = processURL(aURL);
-    browser.tabs.create({url});
+    let tabPpty = {url};
+    if (aCookieStoreID) {
+      tabPpty.cookieStoreId = aCookieStoreID;
+    }
+
+    browser.tabs.create(tabPpty);
   },
 
   openInNewWnd(aBookmarkID, aURL)
@@ -494,9 +500,16 @@ $(async () => {
   }
 
   await initAddLinkBtn();
+
+  let cxtIdentities;
+  if (browser.contextualIdentities) {
+    cxtIdentities = await browser.contextualIdentities.query({});
+  }
+
   initContextMenu.showManualSync = gPrefs.syncEnabled;
   initContextMenu.showOpenInPrivBrws = await browser.extension.isAllowedIncognitoAccess();
-  initContextMenu();
+  initContextMenu(cxtIdentities);
+
   initDialogs();
 
   // Show update message bar if Read Next was just updated.
@@ -1248,8 +1261,23 @@ function initDialogs()
 }
 
 
-function initContextMenu()
+function initContextMenu(aContextualIdentities)
 {
+  // Custom menu command for container tab picker.
+  $.contextMenu.types.aeContainerTabPicker = function (aItem, aOpt, aRoot)
+  {
+    gContainerTabPicker.init(this, aContextualIdentities);
+
+    this.on("click", "li", aEvent => {
+      let bkmkElt = aOpt.$trigger[0];
+      log(`Read Next::sidebar.js: Selected link URL: ${bkmkElt.dataset.url}\nOpening in "${aEvent.target.dataset.cntrName}" tab container (${aEvent.target.dataset.cookieStoreId}).`);
+      gCmd.openInNewTab(bkmkElt.dataset.id, bkmkElt.dataset.url, aEvent.target.dataset.cookieStoreId);
+      gPrefs.closeSidebarAfterNav && browser.sidebarAction.close();
+      
+      return false;
+    });
+  };
+
   // Empty content area in the sidebar
   $.contextMenu({
     selector: "#scroll-content:not(:has(.welcome-banner))",
@@ -1320,6 +1348,11 @@ function initContextMenu()
     selector: ".reading-list-item",
     className: "reading-list-cxt-menu",
 
+    animation: {
+      hide: "fadeOut",
+      animateOnReopen: false
+    },
+
     events: {
       activated(aOptions)
       {
@@ -1350,6 +1383,18 @@ function initContextMenu()
           gPrefs.closeSidebarAfterNav && browser.sidebarAction.close();
         }
       },
+      // Custom command.
+      openInNewContainerTab: {
+        type: "aeContainerTabPicker",
+        className: "ae-menuitem",
+        visible(aItemKey, aOpt) {
+          return (!!browser.contextualIdentities && aContextualIdentities.length > 0);
+        },
+        callback(aKey, aOpt) {
+          // Blank callback needed for the menu to close on click.
+        }
+      },
+
       openInNewWnd: {
         name: browser.i18n.getMessage("mnuOpenNewWnd"),
         className: "ae-menuitem",

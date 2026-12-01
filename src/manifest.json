@@ -9,7 +9,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "readnext@aecreations.github.io",
-      "strict_min_version": "128.0",
+      "strict_min_version": "153.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
@@ -25,6 +25,8 @@
 
   "permissions": [
     "alarms",
+    "contextualIdentities",
+    "cookies",
     "identity",
     "menus",
     "notifications",

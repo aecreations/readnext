@@ -1,0 +1,47 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Styling for the tab container picker custom menu type. */
+
+
+.context-menu-item.ae-cntr-tab-picker-mnu {
+    padding-left: 24px;
+    background-color: var(--color-cxtmenu-bkgd) !important;
+    color: var(--color-cxtmenu-text);
+    font-size: 12px;
+}
+
+.ae-cntr-tab-picker-mnu > span > ul {
+    margin: 0;
+    padding: 4px 0 0 0;
+    list-style: none;
+    display: block;
+    float: none;
+}
+
+.ae-cntr-tab-picker-mnu > span > ul > li {
+    display: inline-block;
+    width: 26px;
+    height: 24px;
+    overflow: hidden;
+    color: transparent;
+}
+
+.ae-cntr-tab-picker-mnu .container-tab-btn {
+    margin-right: 4px;
+    border: 1px solid var(--color-btn-border);
+    border-radius: 4px;
+
+    background-size: 16px;
+    background-repeat: no-repeat;
+    background-position: 4px 3px;
+}
+
+.ae-cntr-tab-picker-mnu .container-tab-btn:hover {
+    background-color: var(--color-cxtmenu-menuitem-hover-bkgd);
+}
+
+.ae-cntr-tab-picker-mnu .container-tab-btn:active {
+    background-color: var(--color-cxtmenu-menuitem-active-bkgd);
+}
