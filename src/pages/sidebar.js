@@ -1264,10 +1264,15 @@ function initContextMenu(aContextualIdentities)
   {
     gContainerTabPicker.init(this, aContextualIdentities);
 
-    this.on("click", "li", aEvent => {
+    this.on("click", aEvent => {
+      let btn = aEvent.target;
+      if (btn.tagName == "IMG") {
+        btn = aEvent.target.parentNode;
+      }
+
       let bkmkElt = aOpt.$trigger[0];
-      log(`Read Next::sidebar.js: Selected link URL: ${bkmkElt.dataset.url}\nOpening in "${aEvent.target.dataset.cntrName}" tab container (${aEvent.target.dataset.cookieStoreId}).`);
-      gCmd.openInNewTab(bkmkElt.dataset.id, bkmkElt.dataset.url, aEvent.target.dataset.cookieStoreId);
+      log(`Read Next::sidebar.js: Selected link URL: ${bkmkElt.dataset.url}\nOpening in "${btn.dataset.cntrName}" tab container (${btn.dataset.cookieStoreId}).`);
+      gCmd.openInNewTab(bkmkElt.dataset.id, bkmkElt.dataset.url, btn.dataset.cookieStoreId);
       gPrefs.closeSidebarAfterNav && browser.sidebarAction.close();
       
       return false;

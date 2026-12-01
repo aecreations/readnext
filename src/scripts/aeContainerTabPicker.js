@@ -34,13 +34,20 @@ class aeContainerTabPicker
       li.dataset.cntrName = identity.name;
       li.dataset.cntrColor = identity.color;
       li.dataset.cookieStoreId = identity.cookieStoreId;
-      li.style.backgroundImage = `url("${identity.iconUrl}")`;
+
+      let img = document.createElement("img");
+      img.src = identity.iconUrl;
+
+      li.append(img);
       ul.append(li);
     }
 
-    let spanElt = $(`<span id="${this._pickerID}">${browser.i18n.getMessage("mnuOpenCntrTab")}</span>`);
-    spanElt.append($(ul));
-    aMenuItemElt.append(spanElt);
+    let span = document.createElement("span");
+    span.id = this._pickerID;
+    span.append(browser.i18n.getMessage("mnuOpenCntrTab"));
+    span.append(ul);
+
+    aMenuItemElt.append($(span));
     aMenuItemElt.addClass("ae-cntr-tab-picker-mnu");
   }
 }
