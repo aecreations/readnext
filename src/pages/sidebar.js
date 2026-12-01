@@ -497,14 +497,14 @@ $(async () => {
 
   await initAddLinkBtn();
 
-  let cxtIdentities;
+  let cxtIdents;
   if (browser.contextualIdentities) {
-    cxtIdentities = await browser.contextualIdentities.query({});
+    cxtIdents = await browser.contextualIdentities.query({});
   }
 
   initContextMenu.showManualSync = gPrefs.syncEnabled;
   initContextMenu.showOpenInPrivBrws = await browser.extension.isAllowedIncognitoAccess();
-  initContextMenu(cxtIdentities);
+  initContextMenu(cxtIdents);
 
   initDialogs();
 
@@ -1960,6 +1960,15 @@ function makeLastItemVisible(aHighlightItem=false)
 }
 
 
+async function updateContainerTabPicker()
+{
+  if (browser.contextualIdentities) {
+    let cxtIdents = await browser.contextualIdentities.query({});
+    gContainerTabPicker.update($(".ae-cntr-tab-picker-mnu"), cxtIdents);
+  }
+}
+
+
 //
 // Event handlers
 //
@@ -2362,6 +2371,19 @@ $(window).on("keydown", aEvent => {
       gKeybdCxtMenu.showModal();
     }
   }
+});
+
+
+browser.contextualIdentities.onCreated.addListener(async (aChangeInfo) => {
+  await updateContainerTabPicker();
+});
+
+browser.contextualIdentities.onRemoved.addListener(async (aChangeInfo) => {
+  await updateContainerTabPicker();
+});
+
+browser.contextualIdentities.onUpdated.addListener(async (aChangeInfo) => {
+  await updateContainerTabPicker();
 });
 
 

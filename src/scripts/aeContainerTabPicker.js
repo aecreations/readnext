@@ -50,4 +50,13 @@ class aeContainerTabPicker
     aMenuItemElt.append($(span));
     aMenuItemElt.addClass("ae-cntr-tab-picker-mnu");
   }
+
+
+  update(aMenuItemElt, aContextualIdentities)
+  {
+    let spanElt = $(`#${this._pickerID}`);
+    spanElt.remove();
+
+    this.init(aMenuItemElt, aContextualIdentities);
+  }
 }
