@@ -440,10 +440,6 @@ $(async () => {
   gOS = document.body.dataset.os = os;
   aeVisual.init(os);
 
-  // UI fix for Firefox 132 and newer.
-  let {version} = await browser.runtime.getBrowserInfo();
-  document.body.dataset.tbarFix = aeVersionCmp("132.0", version) <= 0;
-  
   log(`Read Next: Sidebar width ${window.innerWidth} px`);
 
   let lang = browser.i18n.getUILanguage();

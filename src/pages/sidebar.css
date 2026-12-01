@@ -90,7 +90,7 @@ button, label {
 
 #add-link {
     height: 24px;
-    margin-right: 4px;
+    margin-right: 8px;
     padding-left: 24px;
     padding-right: 4px;
     border: 1px solid var(--color-btn-border);
@@ -104,10 +104,6 @@ button, label {
 
 #add-link[title] {
     padding-right: 0;
-}
-
-body[data-tbar-fix] #add-link {
-    margin-right: 8px;
 }
 
 #add-link:hover {
@@ -160,22 +156,12 @@ body[data-os="mac"] #bookmark-filter > input[type="radio"] ~ label {
 
 #bookmark-filter > #filter-all ~ label[for="filter-all"] {
     border-radius: 3.5px 0 0 3.5px;
-    margin-right: -2px; /* Not needed in Firefox 132+ */
     border-right-style: none;
 }
 
 #bookmark-filter > #filter-unread ~ label[for="filter-unread"] {
     border-radius: 0 3.5px 3.5px 0;
-    margin-left: -2px; /* Not needed in Firefox 132+ */
     border-left-style: none;
-}
-
-body[data-tbar-fix] #bookmark-filter > #filter-all ~ label[for="filter-all"] {
-    margin-right: unset;
-}
-
-body[data-tbar-fix] #bookmark-filter > #filter-unread ~ label[for="filter-unread"] {
-    margin-left: unset;
 }
 
 #bookmark-filter input[type="radio"][disabled] ~ label {
