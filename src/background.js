@@ -1204,11 +1204,13 @@ browser.menus.onShown.addListener(async (aInfo, aTab) => {
   gLastMenuInstID = menuInstID;
 
   let showCxtMenu = await aePrefs.getPref("showCxtMenu");
+  let bkmk = await getBookmarkFromTab(aTab);
+
   if (menuInstID != gLastMenuInstID) {
     return;
   }
 
-  if (showCxtMenu) {
+  if (showCxtMenu && !bkmk) {
     let enabled = isSupportedURL(aTab.url);
     browser.menus.update("ae-readnext-add-bkmk", {enabled});
     browser.menus.update("ae-readnext-add-bkmk-for-link", {enabled});
