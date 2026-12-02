@@ -29,16 +29,19 @@ class aeContainerTabPicker
 
     for (let identity of aContextualIdentities) {
       let li = document.createElement("li");
-      li.classList.add("container-tab-btn", `cntr-color-${identity.color}`);
+      li.classList.add("container-tab-btn");
       li.title = identity.name;
       li.dataset.cntrName = identity.name;
       li.dataset.cntrColor = identity.color;
       li.dataset.cookieStoreId = identity.cookieStoreId;
 
+      let span = document.createElement("span");
+      span.classList.add("container-tab-btn-icon", `cntr-color-${identity.color}`);
       let img = document.createElement("img");
       img.src = identity.iconUrl;
 
-      li.append(img);
+      span.append(img);
+      li.append(span);
       ul.append(li);
     }
 

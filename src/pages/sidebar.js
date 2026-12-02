@@ -1265,8 +1265,11 @@ function initContextMenu(aContextualIdentities)
 
     this.on("click", "li", aEvent => {
       let btn = aEvent.target;
-      if (btn.tagName == "IMG") {
+      if (btn.tagName == "SPAN") {
         btn = aEvent.target.parentNode;
+      }
+      else if (btn.tagName == "IMG") {
+        btn = aEvent.target.parentNode.parentNode;
       }
 
       let bkmkElt = aOpt.$trigger[0];
