@@ -645,7 +645,7 @@ body[data-locale="uk"] #customize-dlg {
     margin-bottom: 1px;
     padding: 6px 0 6px 0;
     border: 1px solid var(--color-cxtmenu-border);
-    border-radius: 4px;
+    border-radius: 6px;
     box-shadow: 0 2px 5px var(--color-cxtmenu-shadow);
 
     background-color: var(--color-cxtmenu-bkgd);
