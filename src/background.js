@@ -634,11 +634,13 @@ async function togglePageActionIcon(aIsBookmarked, aTab=null)
   
   let title = {title: null};
   let icon = {};
+  let useAccentColor = await aePrefs.getPref("useAccentColor");
+  let sfx = useAccentColor ? "-nv" : '';
 
   if (aIsBookmarked) {
     icon.path = {
-      16: "img/bookmarked.svg",
-      32: "img/bookmarked.svg",
+      16: `img/bookmarked${sfx}.svg`,
+      32: `img/bookmarked${sfx}.svg`,
     };
     title.title = browser.i18n.getMessage("deleteBkmk");
   }
