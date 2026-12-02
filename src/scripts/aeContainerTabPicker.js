@@ -14,6 +14,8 @@ class aeContainerTabPicker
 
   init(aMenuItemElt, aContextualIdentities)
   {
+    aMenuItemElt.addClass("ae-cntr-tab-picker-mnu");
+
     // If container tabs are disabled, or there are no containers defined, then
     // the menu item should be hidden. This should already be controlled by the
     // `visible()` menu item callback.
@@ -35,13 +37,13 @@ class aeContainerTabPicker
       li.dataset.cntrColor = identity.color;
       li.dataset.cookieStoreId = identity.cookieStoreId;
 
-      let span = document.createElement("span");
-      span.classList.add("container-tab-btn-icon", `cntr-color-${identity.color}`);
+      let imgSpan = document.createElement("span");
+      imgSpan.classList.add("container-tab-btn-icon", `cntr-color-${identity.color}`);
       let img = document.createElement("img");
       img.src = identity.iconUrl;
 
-      span.append(img);
-      li.append(span);
+      imgSpan.append(img);
+      li.append(imgSpan);
       ul.append(li);
     }
 
@@ -51,7 +53,6 @@ class aeContainerTabPicker
     span.append(ul);
 
     aMenuItemElt.append($(span));
-    aMenuItemElt.addClass("ae-cntr-tab-picker-mnu");
   }
 
 

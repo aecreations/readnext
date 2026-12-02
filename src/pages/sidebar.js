@@ -497,14 +497,15 @@ $(async () => {
 
   await initAddLinkBtn();
 
-  let cxtIdents;
+  let cxtIdents = [];
   if (browser.contextualIdentities) {
     cxtIdents = await browser.contextualIdentities.query({});
   }
 
   initContextMenu.showManualSync = gPrefs.syncEnabled;
   initContextMenu.showOpenInPrivBrws = await browser.extension.isAllowedIncognitoAccess();
-  initContextMenu(cxtIdents);
+  initContextMenu.cxtIdents = cxtIdents;
+  initContextMenu();
 
   initDialogs();
 
@@ -1256,12 +1257,12 @@ function initDialogs()
 }
 
 
-function initContextMenu(aContextualIdentities)
+function initContextMenu()
 {
   // Custom menu command for container tab picker.
   $.contextMenu.types.aeContainerTabPicker = function (aItem, aOpt, aRoot)
   {
-    gContainerTabPicker.init(this, aContextualIdentities);
+    gContainerTabPicker.init(this, initContextMenu.cxtIdents);
 
     this.on("click", "li", aEvent => {
       let btn = aEvent.target;
@@ -1391,7 +1392,7 @@ function initContextMenu(aContextualIdentities)
         type: "aeContainerTabPicker",
         className: "ae-menuitem",
         visible(aItemKey, aOpt) {
-          return (!!browser.contextualIdentities && aContextualIdentities.length > 0);
+          return (!!browser.contextualIdentities && initContextMenu.cxtIdents.length > 0);
         },
         callback(aKey, aOpt) {
           // Blank callback needed for the menu to close on click.
@@ -1532,6 +1533,7 @@ function initContextMenu(aContextualIdentities)
 }
 initContextMenu.showManualSync = false;
 initContextMenu.showOpenInPrivBrws = false;
+initContextMenu.cxtIdents = [];
 
 
 function setCustomizations()
@@ -1967,6 +1969,7 @@ async function updateContainerTabPicker()
   if (browser.contextualIdentities) {
     let cxtIdents = await browser.contextualIdentities.query({});
     gContainerTabPicker.update($(".ae-cntr-tab-picker-mnu"), cxtIdents);
+    initContextMenu.cxtIdents = cxtIdents;
   }
 }
 
