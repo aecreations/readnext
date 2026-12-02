@@ -41,13 +41,13 @@
 }
 
 .ae-cntr-tab-picker-mnu .container-tab-btn:hover {
-    padding: 2px 3px;
-    border: 2px solid var(--color-cxtmenu-menuitem-active-bkgd);
+    padding: 3px 4px;
+    background-color: var(--color-cxtmenu-menuitem-hover-bkgd);
 }
 
 .ae-cntr-tab-picker-mnu .container-tab-btn:active {
-    padding: 1px 2px;
-    border: 3px solid var(--color-cxtmenu-menuitem-active-bkgd);
+    padding: 3px 4px;
+    background-color: var(--color-cxtmenu-menuitem-active-bkgd);
 }
 
 .ae-cntr-tab-picker-mnu .container-tab-btn:active > .container-tab-btn-icon {
