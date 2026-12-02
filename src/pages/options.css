@@ -31,24 +31,24 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-	--color-bkgd: #1a1a1e;
-	--color-main-border: #0c0c0d;
-	--color-main-bkgd: #242426;
-	--color-main-border-shadow: #0c0c0d;
-	--color-pref-body: #2a2a2e;
-	--color-fieldset-border: #4a4a4f;
-	--color-dlg-fieldset-border: #585858;
-	--color-text-sync-status-on: #30e60b;
-	--color-about-btn-bkgd: #2a2a2e;
-	--color-about-btn-bkgd-hover: #38383d;
-	--color-about-btn-bkgd-active: #4a4a4f;
-	--color-about-btn-border: #4a4a4f;
-	--color-about-btn-border-hover: #b1b1b3;
-	--color-about-btn: #f9f9fa;
-	--url-bkgd-img: none;
-	--url-no-sync-icon: url("../img/syncReadingList-dk.svg");
-	--url-sync-err-icon: url("../img/syncReadingListErr-dk.svg");
-	--url-add-link-icon: url("../img/bookmark-dk.svg");
+        --color-bkgd: #1a1a1e;
+        --color-main-border: #0c0c0d;
+        --color-main-bkgd: #242426;
+        --color-main-border-shadow: #0c0c0d;
+        --color-pref-body: #2a2a2e;
+        --color-fieldset-border: #4a4a4f;
+        --color-dlg-fieldset-border: #585858;
+        --color-text-sync-status-on: #30e60b;
+        --color-about-btn-bkgd: #2a2a2e;
+        --color-about-btn-bkgd-hover: #38383d;
+        --color-about-btn-bkgd-active: #4a4a4f;
+        --color-about-btn-border: #4a4a4f;
+        --color-about-btn-border-hover: #b1b1b3;
+        --color-about-btn: #f9f9fa;
+        --url-bkgd-img: none;
+        --url-no-sync-icon: url("../img/syncReadingList-dk.svg");
+        --url-sync-err-icon: url("../img/syncReadingListErr-dk.svg");
+        --url-add-link-icon: url("../img/bookmark-dk.svg");
     }
 }
 
@@ -114,6 +114,7 @@ h2 {
     margin-top: 8px;
     margin-right: 6px;
     font-size: 28px;
+    font-weight: 600;
 }
 
 fieldset {
