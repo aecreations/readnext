@@ -510,6 +510,10 @@ body[data-nova="true"] .reading-list-item.transient-highlight {
 }
 
 /* jQuery contextMenu CSS overrides */
+.reading-list-cxt-menu {
+    width: 202px !important;
+}
+
 .ae-menuitem {
     letter-spacing: -0.5px;
 }
@@ -638,7 +642,7 @@ body[data-locale="uk"] #customize-dlg {
 
 #keybd-cxt-menu {
     top: 100px;
-    --width: 201px;
+    --width: 202px;
     --height: auto;
 
     margin-top: 1px;
