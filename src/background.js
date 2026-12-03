@@ -646,8 +646,8 @@ async function togglePageActionIcon(aIsBookmarked, aTab=null)
   }
   else {
     icon.path = {
-      16: "img/bookmark.svg",
-      32: "img/bookmark.svg",
+      16: `img/bookmark${sfx}.svg`,
+      32: `img/bookmark${sfx}.svg`,
     };
   }
 
