@@ -16,7 +16,8 @@ let gCustomizeDlg, gRenameDlg, gRenameOtherWndMsgBox, gKeybdCxtMenu;
 let gKeybSelectedIdx = null;
 let gPrefersColorSchemeMedQry;
 let gMsgBarTimerID = null;
-let gContainerTabPicker = new aeContainerTabPicker("cxtmenu-cntr-tab-picker");
+let gContainerTabPicker = new aeContainerTabPicker("cxtmenu-cntr-tab-picker", aeContainerTabPicker.TYPE_JQUERY_CXTMENU);
+let gContainerTabPickerKeybdMnu = new aeContainerTabPicker("kbcxtmnu-cntr-tab-picker", aeContainerTabPicker.TYPE_LIGHTBOX);
 
 // Sidebar actions
 let gCmd = {
@@ -1530,6 +1531,10 @@ function initContextMenu()
 
   aeInterxn.initContextMenuAriaRoles(".default-cxt-menu");
   aeInterxn.initContextMenuAriaRoles(".reading-list-cxt-menu");
+
+  gContainerTabPickerKeybdMnu.init($("#kbcxtmnu-cntr-tab-picker"), initContextMenu.cxtIdents);
+  // Handle click on each button in the container tab picker.
+  $("#kbcxtmnu-cntr-tab-picker button").on("click", handleNewContainerTabKeybdMenuClick);
 }
 initContextMenu.showManualSync = false;
 initContextMenu.showOpenInPrivBrws = false;
@@ -1573,6 +1578,26 @@ async function handlePrefersColorSchemeChange(aMediaQuery)
     let unreadOnly = gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD;
     await rebuildReadingList(bkmks, unreadOnly);
   }
+}
+
+
+function handleNewContainerTabKeybdMenuClick(aEvent)
+{
+  let btn = aEvent.target;
+  if (btn.tagName == "SPAN") {
+    btn = aEvent.target.parentNode;
+  }
+  else if (btn.tagName == "IMG") {
+    btn = aEvent.target.parentNode.parentNode;
+  }
+
+  let rdgListItems = $("#reading-list").children();
+  let bkmkElt = rdgListItems.get(gKeybSelectedIdx);
+  log(`Read Next::sidebar.js: handleNewContainerTabKeybdMenuClick(): Selected link URL: ${bkmkElt.dataset.url}\nOpening in "${btn.dataset.cntrName}" tab container (${btn.dataset.cookieStoreId}).`);
+  gCmd.openInNewTab(bkmkElt.dataset.id, bkmkElt.dataset.url, btn.dataset.cookieStoreId);
+  gPrefs.closeSidebarAfterNav && browser.sidebarAction.close();
+
+  gKeybdCxtMenu.close();
 }
 
 
@@ -1968,7 +1993,12 @@ async function updateContainerTabPicker()
 {
   if (browser.contextualIdentities) {
     let cxtIdents = await browser.contextualIdentities.query({});
-    gContainerTabPicker.update($(".ae-cntr-tab-picker-mnu"), cxtIdents);
+    gContainerTabPicker.update($(".context-menu-item.ae-cntr-tab-picker-mnu"), cxtIdents);
+    gContainerTabPickerKeybdMnu.update($("#kbcxtmnu-cntr-tab-picker"), cxtIdents);
+
+    // Reinitialize click event handlers on container tab buttons.
+    $("#kbcxtmnu-cntr-tab-picker button").on("click", handleNewContainerTabKeybdMenuClick);
+
     initContextMenu.cxtIdents = cxtIdents;
   }
 }

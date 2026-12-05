@@ -5,14 +5,22 @@
 /* Styling for the tab container picker custom menu type. */
 
 
-.context-menu-item.ae-cntr-tab-picker-mnu {
+.context-menu-item.ae-cntr-tab-picker-mnu,
+#keybd-cxt-menu .row.ae-cntr-tab-picker-mnu {
     padding-left: 24px;
     background-color: var(--color-cxtmenu-bkgd) !important;
     color: var(--color-cxtmenu-text);
     font-size: 12px;
+    letter-spacing: -0.5px;
 }
 
-.ae-cntr-tab-picker-mnu > span > ul {
+#keybd-cxt-menu .row.ae-cntr-tab-picker-mnu {
+    margin-top: 5px;
+    margin-bottom: 4px;
+}
+
+.ae-cntr-tab-picker-mnu > span > ul,
+.ae-cntr-tab-picker-mnu > div {
     margin: 0;
     padding: 4px 0 0 0;
     list-style: none;
@@ -20,12 +28,23 @@
     float: none;
 }
 
-.ae-cntr-tab-picker-mnu > span > ul > li {
+.ae-cntr-tab-picker-mnu > span > ul > li,
+.ae-cntr-tab-picker-mnu > div > button {
     display: inline-block;
     width: 26px;
     height: 24px;
     overflow: hidden;
     color: transparent;
+}
+
+#keybd-cxt-menu .row.ae-cntr-tab-picker-mnu > div > button {
+    width: 26px;
+    height: 24px;
+    margin-right: 4px;
+    margin-bottom: 3px;
+    padding: 3px 4px;
+    border: 1px solid var(--color-btn-border);
+    border-radius: 4px;
 }
 
 .ae-cntr-tab-picker-mnu .container-tab-btn {
@@ -48,6 +67,10 @@
 .ae-cntr-tab-picker-mnu .container-tab-btn:active {
     padding: 3px 4px;
     background-color: var(--color-cxtmenu-menuitem-active-bkgd);
+}
+
+#keybd-cxt-menu .row.ae-cntr-tab-picker-mnu > div > button:active {
+    padding: 4px 5px;
 }
 
 .ae-cntr-tab-picker-mnu .container-tab-btn:active > .container-tab-btn-icon {
