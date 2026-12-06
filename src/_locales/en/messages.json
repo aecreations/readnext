@@ -564,11 +564,21 @@
 
   "whatsNew": {
     "message": "What’s New",
-    "description": "What's New page (appears after upgrading Read Next)"
+    "description": "Heading of the What's New page (appears after upgrading Read Next)"
   },
 
   "whatsNew1": {
-    "message": "You can now sync your reading list using Google Drive or Microsoft OneDrive.  Dropbox continues to be available as an option for syncing",
+    "message": "Reading list links can now be opened in a new container tab",
+    "description": "Description of an enhancement or fix in the new version of Read Next"
+  },
+
+  "whatsNew2": {
+    "message": "The last-selected filter (all or unread) is automatically selected when the sidebar is opened",
+    "description": "Description of an enhancement or fix in the new version of Read Next"
+  },
+
+  "whatsNew3": {
+    "message": "On Firefox 157 and newer, the user interface accent color in the address bar icon, reading list sidebar and extension preferences page is changed to purple, matching the Nova design",
     "description": "Description of an enhancement or fix in the new version of Read Next"
   },
 
