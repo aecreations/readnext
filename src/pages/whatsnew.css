@@ -20,16 +20,16 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-	--url-bkgd-img: none;
-	--color-bkgd: #1a1a1e;
-	--color-main-border: #0c0c0d;
-	--color-main-bkgd: #2a2a2e;
-	--color-main-border-shadow: #0c0c0d;
-	--color-secondary-text: #f9f9fa;
-	--color-contrib-cta-bkgd: #003070;
-	--color-contrib-cta-border: #17437D;
-	--url-contrib-cta-img: url("../img/donate-dk.svg");
-	--url-amo-img: url("../img/addons-logo-blue.svg");
+        --url-bkgd-img: none;
+        --color-bkgd: #1a1a1e;
+        --color-main-border: #0c0c0d;
+        --color-main-bkgd: #2a2a2e;
+        --color-main-border-shadow: #0c0c0d;
+        --color-secondary-text: #f9f9fa;
+        --color-contrib-cta-bkgd: #003070;
+        --color-contrib-cta-border: #17437D;
+        --url-contrib-cta-img: url("../img/donate-dk.svg");
+        --url-amo-img: url("../img/addons-logo-blue.svg");
     }
 }
 
