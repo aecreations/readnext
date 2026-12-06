@@ -60,7 +60,7 @@ main {
     margin: 24px auto 24px auto;
     padding: 10px 24px 24px 24px;
     border: 1px solid var(--color-main-border);
-    border-radius: 4px;
+    border-radius: 16px;
     box-shadow: 0 0 8px 2px var(--color-main-border-shadow);
     background-color: var(--color-main-bkgd);
 }
@@ -70,11 +70,12 @@ li {
 }
 
 button {
-    min-width: 132px;
-    height: 32px;
+    min-width: 140px;
+    height: 36px;
     margin-bottom: 0;
     margin-left: 10px;
-    padding: 0 24px 0;
+    padding: 0 32px 0;
+    border-radius: 18px;
     font-size: 15px;
 }
 
@@ -122,7 +123,7 @@ button {
     padding-right: 16px;
     padding-left: 64px;
     border: 1px solid var(--color-contrib-cta-border);
-    border-radius: 4px;
+    border-radius: 8px;
 
     background-color: var(--color-contrib-cta-bkgd);
     background-image: var(--url-contrib-cta-img);
