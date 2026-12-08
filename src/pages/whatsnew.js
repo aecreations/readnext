@@ -21,6 +21,7 @@ $(async () => {
   $("#link-blog > a").attr("href", aeConst.BLOG_URL);
   $("#link-forum > a").attr("href", aeConst.FORUM_URL);
 
+  $("#donate-btn").on("click", aEvent => { gotoURL(aeConst.DONATE_URL) });
   $("#btn-close").on("click", async (aEvent) => { closePage() });
 
   $("a").on("click", aEvent => {

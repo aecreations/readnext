@@ -70,12 +70,9 @@ li {
 }
 
 button {
-    min-width: 140px;
-    height: 36px;
-    margin-bottom: 0;
-    margin-left: 10px;
-    padding: 0 32px 0;
-    border-radius: 18px;
+    height: 32px;
+    padding: 0 18px;
+    border-radius: 16px;
     font-size: 15px;
 }
 
@@ -122,6 +119,7 @@ button {
     margin-top: 24px;
     padding-right: 16px;
     padding-left: 64px;
+    padding-bottom: 16px;
     border: 1px solid var(--color-contrib-cta-border);
     border-radius: 8px;
 
@@ -174,4 +172,13 @@ button {
 #dlg-btns {
     margin-top: 32px;
     text-align: center;
+}
+
+#dlg-btns button {
+    min-width: 140px;
+    height: 36px;
+    margin-bottom: 0;
+    margin-left: 10px;
+    padding: 0 32px 0;
+    border-radius: 18px;
 }

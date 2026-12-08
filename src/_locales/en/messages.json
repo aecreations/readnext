@@ -584,12 +584,17 @@
 
   "contribHdg": {
     "message": "Contribute!",
-    "description": "Contribution CTA in the What's New page"
+    "description": "Contribution call-to-action (CTA) in the What's New page"
   },
 
   "contribCTA": {
     "message": "Support the development of Read Next by <a href=\"$1\">making a donation</a>.",
     "description": "Call to action message in the What's New page, encouraging users to make a donation"
+  },
+
+  "donate": {
+    "message": "Donate Today",
+    "description": "Donate button in the What's New page"
   },
 
   "linkBlog": {
