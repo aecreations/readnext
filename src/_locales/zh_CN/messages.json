@@ -385,7 +385,7 @@
     "description": "Read Next didn't finish reconnecting to <name of cloud file service, e.g. Dropbox>.  Do you want to try again?"
   },
   "aboutBtn": {
-    "message": "关于…",
+    "message": "关于",
     "description": "Button label for showing the About dialog in extension preferences page"
   },
   "aboutExtVer": {
