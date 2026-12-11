@@ -152,13 +152,13 @@
     "message": "在新标签页中打开",
     "description": "Context menu item in reading list sidebar for opening link in a new browser tab"
   },
-  "mnuOpenCurrTab": {
-    "message": "在当前标签页中打开",
-    "description": "Context menu item in reading list sidebar for opening link in current browser tab (alternate title)"
-  },
   "mnuOpen": {
     "message": "打开",
     "description": "Context menu item in reading list sidebar for opening link in current browser tab"
+  },
+  "mnuOpenCntrTab": {
+    "message": "在新容器标签页中打开：",
+    "description": "Label for the container tab picker in the reading list sidebar"
   },
   "mnuOpenNewWnd": {
     "message": "在新窗口中打开",
@@ -336,6 +336,10 @@
     "message": "在上下文菜单中显示菜单项目",
     "description": "Checkbox option in the extension preferences page"
   },
+  "prefUseNova": {
+    "message": "使用 Firefox 强调色",
+    "description": "Checkbox option in the extension preferences page"
+  },
   "prefAutoDel": {
     "message": "阅读时删除链接",
     "description": "Checkbox option in the extension preferences page"
@@ -385,7 +389,7 @@
     "description": "Read Next didn't finish reconnecting to <name of cloud file service, e.g. Dropbox>.  Do you want to try again?"
   },
   "aboutBtn": {
-    "message": "关于",
+    "message": "关于…",
     "description": "Button label for showing the About dialog in extension preferences page"
   },
   "aboutExtVer": {
@@ -446,19 +450,31 @@
   },
   "whatsNew": {
     "message": "更新说明",
-    "description": "What's New page (appears after upgrading Read Next)"
+    "description": "Heading of the What's New page (appears after upgrading Read Next)"
   },
   "whatsNew1": {
-    "message": "你现在可以使用 Google Drive 或 Microsoft OneDrive 同步你的阅读列表。Dropbox 仍然可用作为同步的一个选项",
+    "message": "阅读列表链接现在可以在新容器标签页中打开",
+    "description": "Description of an enhancement or fix in the new version of Read Next"
+  },
+  "whatsNew2": {
+    "message": "打开侧栏时自动选择最后选择的过滤器（全部或未读）",
+    "description": "Description of an enhancement or fix in the new version of Read Next"
+  },
+  "whatsNew3": {
+    "message": "在 Firefox 157 及更高版本，地址栏图标、阅读列表侧栏和扩展首选项页面中的用户界面强调色更改为紫色，匹配 Nova 设计",
     "description": "Description of an enhancement or fix in the new version of Read Next"
   },
   "contribHdg": {
     "message": "贡献!",
-    "description": "Contribution CTA in the What's New page"
+    "description": "Contribution call-to-action (CTA) in the What's New page"
   },
   "contribCTA": {
     "message": "<a href=\"$1\">捐款</a>支持 Read Next 的开发。",
     "description": "Call to action message in the What's New page, encouraging users to make a donation"
+  },
+  "donate": {
+    "message": "今天就捐款",
+    "description": "Donate button in the What's New page"
   },
   "linkBlog": {
     "message": "AE Creations 博客",
