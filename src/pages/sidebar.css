@@ -444,7 +444,7 @@ body[data-nova="true"] .reading-list-item {
 
 .reading-list-item:active,
 .reading-list-item.context-menu-active,
-.reading-list-item.reading-list-item-selected {
+.reading-list-item.keybd-cxt-menu-active {
     padding: 2px 6px 2px 6px;
     border: 2px solid var(--color-bkmk-active-bkgd);
     background-color: var(--color-bkmk-active-bkgd);
@@ -459,7 +459,7 @@ body[data-nova="true"] .reading-list-item {
 body[data-nova="true"] .reading-list-item:hover,
 body[data-nova="true"] .reading-list-item:active,
 body[data-nova="true"] .reading-list-item.context-menu-active,
-body[data-nova="true"] .reading-list-item.reading-list-item-selected {
+body[data-nova="true"] .reading-list-item.keybd-cxt-menu-active {
     border-radius: 6px;
 }
 
@@ -467,7 +467,7 @@ body[data-nova="true"] .reading-list-item.focused,
 body[data-nova="true"] .reading-list-item.focused:hover,
 body[data-nova="true"] .reading-list-item.focused:active,
 body[data-nova="true"] .reading-list-item.context-menu-active,
-body[data-nova="true"] .reading-list-item.reading-list-item-selected {
+body[data-nova="true"] .reading-list-item.keybd-cxt-menu-active {
     border-radius: 6px;
 }
 

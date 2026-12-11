@@ -1249,12 +1249,12 @@ function initDialogs()
       this._dlgElt.css({top: "100px"});
     }
 
-    this.selectedBkmk.classList.add("reading-list-item-selected");
+    this.selectedBkmk.classList.add("keybd-cxt-menu-active");
   };
 
   gKeybdCxtMenu.onUnload = function ()
   {
-    this.selectedBkmk.classList.remove("reading-list-item-selected");
+    this.selectedBkmk.classList.remove("keybd-cxt-menu-active");
 
     $("#lightbox-bkgrd-ovl").removeClass("keyb-cxt-mnu-ovl").off("click.keybCxtMnu");
     this._focusedIdx = null;
