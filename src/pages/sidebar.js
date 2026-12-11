@@ -1248,10 +1248,14 @@ function initDialogs()
     else {
       this._dlgElt.css({top: "100px"});
     }
+
+    this.selectedBkmk.classList.add("reading-list-item-selected");
   };
 
   gKeybdCxtMenu.onUnload = function ()
   {
+    this.selectedBkmk.classList.remove("reading-list-item-selected");
+
     $("#lightbox-bkgrd-ovl").removeClass("keyb-cxt-mnu-ovl").off("click.keybCxtMnu");
     this._focusedIdx = null;
   };
