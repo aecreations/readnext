@@ -8,6 +8,7 @@
 .context-menu-item.ae-cntr-tab-picker-mnu,
 #keybd-cxt-menu .row.ae-cntr-tab-picker-mnu {
     padding-left: 24px;
+    padding-bottom: 2px;
     background-color: var(--color-cxtmenu-bkgd) !important;
     color: var(--color-cxtmenu-text);
     font-size: 12px;
@@ -16,7 +17,6 @@
 
 #keybd-cxt-menu .row.ae-cntr-tab-picker-mnu {
     margin-top: 5px;
-    margin-bottom: 4px;
 }
 
 .ae-cntr-tab-picker-mnu > span > ul,
