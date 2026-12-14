@@ -47,6 +47,10 @@
     border-radius: 4px;
 }
 
+#keybd-cxt-menu .row.ae-cntr-tab-picker-mnu > div > button:-moz-focusring:not(:disabled) {
+    border-color: var(--color-cxtmenu-menuitem-hover-bkgd) !important;
+}
+
 .ae-cntr-tab-picker-mnu .container-tab-btn {
     margin-right: 4px;
     padding: 3px 4px;
@@ -130,4 +134,60 @@
 .container-tab-btn-icon.cntr-color-green {
     /* #048465 */
     filter: invert(29%) sepia(68%) saturate(1547%) hue-rotate(138deg) brightness(98%) contrast(97%);
+}
+
+@media (prefers-color-scheme: dark) {
+    .ae-cntr-tab-picker-mnu .container-tab-btn:hover {
+        border-color: var(--color-cxtmenu-menuitem-hover-bkgd) !important;
+    }
+
+    .container-tab-btn-icon.cntr-color-gray {
+        /* #E3E2E7 */
+        filter: invert(98%) sepia(6%) saturate(459%) hue-rotate(192deg) brightness(94%) contrast(92%);
+    }
+
+    .container-tab-btn-icon.cntr-color-yellow {
+        /* #F0AA19 */
+        filter: invert(64%) sepia(85%) saturate(720%) hue-rotate(353deg) brightness(102%) contrast(88%);
+    }
+
+    .container-tab-btn-icon.cntr-color-orange {
+        /* #F76726 */
+        filter: invert(44%) sepia(66%) saturate(1467%) hue-rotate(346deg) brightness(100%) contrast(95%);
+    }
+
+    .container-tab-btn-icon.cntr-color-red {
+        /* #EA586E */
+        filter: invert(49%) sepia(87%) saturate(1772%) hue-rotate(316deg) brightness(94%) contrast(96%);
+    }
+
+    .container-tab-btn-icon.cntr-color-pink {
+        /* #DD53C0 */
+        filter: invert(60%) sepia(72%) saturate(3364%) hue-rotate(282deg) brightness(89%) contrast(95%);
+    }
+
+    .container-tab-btn-icon.cntr-color-purple {
+        /* #B567F3 */
+        filter: invert(52%) sepia(70%) saturate(3227%) hue-rotate(237deg) brightness(98%) contrast(95%);
+    }
+
+    .container-tab-btn-icon.cntr-color-violet {
+        /* #774EDF */
+        filter: invert(42%) sepia(98%) saturate(4201%) hue-rotate(241deg) brightness(91%) contrast(92%);
+    }
+
+    .container-tab-btn-icon.cntr-color-blue {
+        /* #5C87FA */
+        filter: invert(46%) sepia(52%) saturate(1059%) hue-rotate(195deg) brightness(102%) contrast(96%);
+    }
+
+    .container-tab-btn-icon.cntr-color-cyan {
+        /* #0CA4C9 */
+        filter: invert(55%) sepia(66%) saturate(3770%) hue-rotate(157deg) brightness(94%) contrast(91%);
+    }
+
+    .container-tab-btn-icon.cntr-color-green {
+        /* #0AB084 */
+        filter: invert(50%) sepia(35%) saturate(3844%) hue-rotate(131deg) brightness(94%) contrast(92%);
+    }
 }
