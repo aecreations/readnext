@@ -37,35 +37,35 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-	--color-bkgd: #2a2a2e;
-	--color-default-text: #f9f9fa;
-	--color-disabled-text: rgba(249, 249, 250, 0.4);
-	--color-btn-bkgd: #4a4a4f;
-	--color-btn-hover-bkgd: #606060;
-	--color-btn-hover-border: #606060;
-	--color-btn-default-hover-border: #003eaa;
-	--color-btn-active-bkgd: #737373;
-	--color-btn-border: #4a4a4f;
-	--color-btn-default-border: #0060df;
-	--color-btn-text: #f9f9fa;
-	--color-tb-bkgd: #0c0c0d;
-	--color-tb-border: #4a4a4f;
-	--color-tb-hover-border: #737373;
-	--color-tb-text: #f9f9fa;
-	--color-tb-selection: rgba(10, 132, 255, 0.75);
-	--color-cb-bkgd: #202023;
-	--color-cb-border: #737373;
-	--color-cb-hover-bkgd: #2a2a2e;
-	--color-cb-hover-border: #b1b1b3;
-	--color-cb-active-bkgd: #38383d;
-	--color-cb-checked-border: #0670cc;
-	--color-cb-checked-hover-border: #005bab;
-	--color-cb-checked-active-border: #004480;
-	--color-hyperlink: #45a1ff;
-	--color-hyperlink-active: #0a84ff;
-	--color-error-text: #ffbdc5;
+        --color-bkgd: #2a2a2e;
+        --color-default-text: #f9f9fa;
+        --color-disabled-text: rgba(249, 249, 250, 0.4);
+        --color-btn-bkgd: #4a4a4f;
+        --color-btn-hover-bkgd: #606060;
+        --color-btn-hover-border: #606060;
+        --color-btn-default-hover-border: #003eaa;
+        --color-btn-active-bkgd: #737373;
+        --color-btn-border: #4a4a4f;
+        --color-btn-default-border: #0060df;
+        --color-btn-text: #f9f9fa;
+        --color-tb-bkgd: #0c0c0d;
+        --color-tb-border: #4a4a4f;
+        --color-tb-hover-border: #737373;
+        --color-tb-text: #f9f9fa;
+        --color-tb-selection: rgba(10, 132, 255, 0.75);
+        --color-cb-bkgd: #202023;
+        --color-cb-border: #737373;
+        --color-cb-hover-bkgd: #2a2a2e;
+        --color-cb-hover-border: #b1b1b3;
+        --color-cb-active-bkgd: #38383d;
+        --color-cb-checked-border: #0670cc;
+        --color-cb-checked-hover-border: #005bab;
+        --color-cb-checked-active-border: #004480;
+        --color-hyperlink: #45a1ff;
+        --color-hyperlink-active: #0a84ff;
+        --color-error-text: #ffbdc5;
 
-	--url-dropdown-arrow: url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 16 16"><g><path style="fill:none;fill-rule:evenodd;stroke:rgb(237,237,240);stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="M 3.5,6.5 8,11 12.5,6.5"/></g></svg>');
+        --url-dropdown-arrow: url('data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 16 16"><g><path style="fill:none;fill-rule:evenodd;stroke:rgb(237,237,240);stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="M 3.5,6.5 8,11 12.5,6.5"/></g></svg>');
     }
 }
 
@@ -345,8 +345,8 @@ select.browser-style {
 }
 
 button {
-    padding: 0px 8px;
-    border-radius: 4px;
+    padding: 0 8px;
+    border-radius: 6px;
     text-align: center;
 }
 
