@@ -319,8 +319,9 @@ async function setPageActionColorOverride(aPageActionThemeColor)
 {
   await aePrefs.setPrefs({pgActColorOverride: aPageActionThemeColor});
 
+  let mediaQry = window.matchMedia("(prefers-color-scheme: dark)");
   if (aPageActionThemeColor == aeConst.PGACT_COLOR_AUTO) {
-    togglePageActionIcon.isDarkMode = gPrefersColorSchemeMedQry.matches;
+    togglePageActionIcon.isDarkMode = mediaQry.matches;
   }
   else {
     togglePageActionIcon.isDarkMode = aPageActionThemeColor == aeConst.PGACT_THEME_DARK;
@@ -722,6 +723,9 @@ async function togglePageActionIcon(aIsBookmarked, aTab=null)
   let pgActColorOverride = await aePrefs.getPref("pgActColorOverride");
   if (pgActColorOverride == aeConst.PGACT_THEME_DARK) {
     isDarkMode = true;
+  }
+  else if (pgActColorOverride == aeConst.PGACT_THEME_LIGHT) {
+    isDarkMode = false;
   }
   sfx += isDarkMode ? "-dk" : '';
 
