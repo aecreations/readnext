@@ -265,11 +265,6 @@ body[data-locale="uk"] #auto-close-sidebar + label {
     letter-spacing: -0.9px;
 }
 
-#pgact-ico-color-cntr {
-    visibility: hidden;
-    float: right;
-}
-
 #add-link-icon {
     background-image: var(--url-add-link-icon);
 }

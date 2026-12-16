@@ -205,32 +205,6 @@ async function init(aPrefs)
     contexts: ["page_action"],
   });
   browser.menus.create({
-    id: "ae-readnext-pgact-color-submnu",
-    title: browser.i18n.getMessage("mnuIcoColor"),
-    contexts: ["page_action"],
-  });
-  browser.menus.create({
-    id: "ae-readnext-pgact-color-auto",
-    parentId: "ae-readnext-pgact-color-submnu",
-    title: browser.i18n.getMessage("mnuIcoColorAuto"),
-    type: "radio",
-    contexts: ["page_action"],
-  });
-  browser.menus.create({
-    id: "ae-readnext-pgact-dark-theme",
-    parentId: "ae-readnext-pgact-color-submnu",
-    title: browser.i18n.getMessage("mnuIcoColorLight"),
-    type: "radio",
-    contexts: ["page_action"],
-  });
-  browser.menus.create({
-    id: "ae-readnext-pgact-light-theme",
-    parentId: "ae-readnext-pgact-color-submnu",
-    title: browser.i18n.getMessage("mnuIcoColorDark"),
-    type: "radio",
-    contexts: ["page_action"],
-  });
-  browser.menus.create({
     id: "ae-readnext-prefs",
     title: browser.i18n.getMessage(prefsStrKey),
     contexts: ["browser_action", "page_action"],
