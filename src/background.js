@@ -727,12 +727,12 @@ async function togglePageActionIcon(aIsBookmarked, aTab=null)
   else if (pgActColorOverride == aeConst.PGACT_THEME_LIGHT) {
     isDarkMode = false;
   }
-  sfx += isDarkMode ? "-dk" : '';
+  let dkSfx = sfx.concat(isDarkMode ? "-dk" : '');
 
   if (aIsBookmarked) {
     icon.path = {
-      16: `img/bookmarked${sfx}.svg`,
-      32: `img/bookmarked${sfx}.svg`,
+      16: `img/bookmarked${dkSfx}.svg`,
+      32: `img/bookmarked${dkSfx}.svg`,
     };
     title.title = browser.i18n.getMessage("deleteBkmk");
   }
