@@ -602,6 +602,11 @@
     "description": "Description of an enhancement or fix in the new version of Read Next"
   },
 
+  "whatsNew4": {
+    "message": "Improved visibility of the address bar icon when using dark color themes",
+    "description": "Description of an enhancement or fix in the new version of Read Next"
+  },
+
   "contribHdg": {
     "message": "Contribute!",
     "description": "Contribution call-to-action (CTA) in the What's New page"
