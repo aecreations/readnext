@@ -70,6 +70,14 @@ $(async () => {
     });
   });
 
+  let pgActIconColor = $("#pgact-ico-color")[0];
+  pgActIconColor.selectedIndex = prefs.pgActColorOverride;
+  pgActIconColor.addEventListener("change", async (aEvent) => {
+    await aePrefs.setPrefs({pgActColorOverride: aEvent.target.value});
+    // TO DO: Changes to this pref needs to be synced with the page action
+    // context menu, and vice versa.
+  });
+
   $("#add-cxt-menu").prop("checked", prefs.showCxtMenu).on("click", aEvent => {
     aePrefs.setPrefs({showCxtMenu: aEvent.target.checked});
   });
