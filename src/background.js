@@ -11,6 +11,7 @@
 let gVerUpdateType = null;
 let gShowUpdateBanner = false;
 let gAutoOpenConnectWiz = false;
+let gPrefersColorSchemeMedQry;
 
 // For the browser context menu.
 let gLastMenuInstID = 0;
@@ -161,6 +162,11 @@ void async function ()
     await aePrefs.setKawaiPrefs(prefs);
   }
 
+  if (! aePrefs.hasKawaiBeta3Prefs(prefs)) {
+    log("Initializing 2.0b3 user preferences.")
+    await aePrefs.setKawaiBeta3Prefs(prefs);
+  }
+
   init(prefs);
 }();
 
@@ -199,12 +205,54 @@ async function init(aPrefs)
     contexts: ["page_action"],
   });
   browser.menus.create({
+    id: "ae-readnext-pgact-color-submnu",
+    title: browser.i18n.getMessage("mnuIcoColor"),
+    contexts: ["page_action"],
+  });
+  browser.menus.create({
+    id: "ae-readnext-pgact-color-auto",
+    parentId: "ae-readnext-pgact-color-submnu",
+    title: browser.i18n.getMessage("mnuIcoColorAuto"),
+    type: "radio",
+    contexts: ["page_action"],
+  });
+  browser.menus.create({
+    id: "ae-readnext-pgact-dark-theme",
+    parentId: "ae-readnext-pgact-color-submnu",
+    title: browser.i18n.getMessage("mnuIcoColorLight"),
+    type: "radio",
+    contexts: ["page_action"],
+  });
+  browser.menus.create({
+    id: "ae-readnext-pgact-light-theme",
+    parentId: "ae-readnext-pgact-color-submnu",
+    title: browser.i18n.getMessage("mnuIcoColorDark"),
+    type: "radio",
+    contexts: ["page_action"],
+  });
+  browser.menus.create({
     id: "ae-readnext-prefs",
     title: browser.i18n.getMessage(prefsStrKey),
     contexts: ["browser_action", "page_action"],
   });
 
   setUICustomizations(aPrefs);
+
+  // Handle changes to Dark Mode system setting.
+  gPrefersColorSchemeMedQry = window.matchMedia("(prefers-color-scheme: dark)");
+  await handlePrefersColorSchemeChange(gPrefersColorSchemeMedQry);
+  gPrefersColorSchemeMedQry.addEventListener("change", handlePrefersColorSchemeChange);
+
+  let pgActColorOverride = await aePrefs.getPref("pgActColorOverride");
+  if (pgActColorOverride == aeConst.PGACT_THEME_DARK) {
+    await setPageActionColorMenuItemCheckedState("ae-readnext-pgact-dark-theme");
+  }
+  else if (pgActColorOverride == aeConst.PGACT_THEME_LIGHT) {
+    await setPageActionColorMenuItemCheckedState("ae-readnext-pgact-light-theme");
+  }
+  else {
+    await setPageActionColorMenuItemCheckedState("ae-readnext-pgact-color-auto");
+  }
 
   // Initialize integration with browser
   let tabs = await browser.tabs.query({active: true});
@@ -253,6 +301,39 @@ async function setUICustomizations(aPrefs)
     }
     catch {}
   }
+}
+
+
+async function handlePrefersColorSchemeChange(aMediaQuery)
+{
+  log("Read Next: handlePrefersColorSchemeChange() event handler");
+
+  togglePageActionIcon.isDarkMode = aMediaQuery.matches;
+
+  let [actvTab] = await browser.tabs.query({active: true, currentWindow: true});
+  await showPageAction(actvTab);
+}
+
+
+async function setPageActionColorOverride(aPageActionThemeColor)
+{
+  await aePrefs.setPrefs({pgActColorOverride: aPageActionThemeColor});
+
+  if (aPageActionThemeColor == aeConst.PGACT_COLOR_AUTO) {
+    togglePageActionIcon.isDarkMode = gPrefersColorSchemeMedQry.matches;
+  }
+  else {
+    togglePageActionIcon.isDarkMode = aPageActionThemeColor == aeConst.PGACT_THEME_DARK;
+  }
+}
+
+
+async function setPageActionColorMenuItemCheckedState(aMenuItemID)
+{
+  await browser.menus.update(aMenuItemID, {checked: true});
+
+  let [actvTab] = await browser.tabs.query({active: true, currentWindow: true});
+  await showPageAction(actvTab);
 }
 
 
@@ -637,6 +718,13 @@ async function togglePageActionIcon(aIsBookmarked, aTab=null)
   let useAccentColor = await aePrefs.getPref("useAccentColor");
   let sfx = useAccentColor ? "-nv" : '';
 
+  let isDarkMode = togglePageActionIcon.isDarkMode;
+  let pgActColorOverride = await aePrefs.getPref("pgActColorOverride");
+  if (pgActColorOverride == aeConst.PGACT_THEME_DARK) {
+    isDarkMode = true;
+  }
+  sfx += isDarkMode ? "-dk" : '';
+
   if (aIsBookmarked) {
     icon.path = {
       16: `img/bookmarked${sfx}.svg`,
@@ -658,6 +746,7 @@ async function togglePageActionIcon(aIsBookmarked, aTab=null)
     browser.pageAction.setTitle(title);
   }  
 }
+togglePageActionIcon.isDarkMode = null;
 
 
 async function addBookmarkFromPageAction(aCloseTab=false)
@@ -1186,6 +1275,21 @@ browser.menus.onClicked.addListener(async (aInfo, aTab) => {
   }
   else if (aInfo.menuItemId == "ae-readnext-add-and-close-tab") {
     addBookmarkFromPageAction(true);
+    return;
+  }
+  else if (aInfo.menuItemId == "ae-readnext-pgact-light-theme") {
+    await setPageActionColorOverride(aeConst.PGACT_THEME_LIGHT);
+    await setPageActionColorMenuItemCheckedState(aInfo.menuItemId);
+    return;
+  }
+  else if (aInfo.menuItemId == "ae-readnext-pgact-dark-theme") {
+    await setPageActionColorOverride(aeConst.PGACT_THEME_DARK);
+    await setPageActionColorMenuItemCheckedState(aInfo.menuItemId);
+    return;
+  }
+  else if (aInfo.menuItemId == "ae-readnext-pgact-color-auto") {
+    await setPageActionColorOverride(aeConst.PGACT_COLOR_AUTO);
+    await setPageActionColorMenuItemCheckedState(aInfo.menuItemId);
     return;
   }
   else if (aInfo.menuItemId == "ae-readnext-prefs") {

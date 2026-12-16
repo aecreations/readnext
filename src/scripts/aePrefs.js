@@ -41,6 +41,7 @@ let aePrefs = {
     useAccentColor: null,
     saveFilter: true,
     filter: aeConst.FILTER_ALL,
+    pgActColorOverride: aeConst.PGACT_COLOR_AUTO,
 
     // Applicable to Google Drive file host.
     syncFileID: null,
@@ -200,6 +201,16 @@ let aePrefs = {
       saveFilter: true,
       filter: aeConst.FILTER_ALL,
     };
+    await this._addPrefs(aPrefs, prefs);
+  },
+
+  hasKawaiBeta3Prefs(aPrefs) {
+    // Version 2.0b3
+    return ("pgActColorOverride" in aPrefs);
+  },
+
+  async setKawaiBeta3Prefs(aPrefs) {
+    let prefs = {pgActColorOverride: aeConst.PGACT_COLOR_AUTO};
     await this._addPrefs(aPrefs, prefs);
   },
 

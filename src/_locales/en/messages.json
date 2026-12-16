@@ -482,6 +482,26 @@
     "description": "Address bar button context menu"
   },
 
+  "mnuIcoColor": {
+    "message": "Icon Color",
+    "description": "Submenu in the address bar button context menu"
+  },
+
+  "mnuIcoColorAuto": {
+    "message": "Auto",
+    "description": "Menu item for the Icon Color submenu in the address bar button context menu"
+  },
+
+  "mnuIcoColorLight": {
+    "message": "Light",
+    "description": "Menu item for the Icon Color submenu in the address bar button context menu"
+  },
+
+  "mnuIcoColorDark": {
+    "message": "Dark",
+    "description": "Menu item for the Icon Color submenu in the address bar button context menu"
+  },
+
   "reauthzRetry": {
     "message": "Read Next didn't finish reconnecting to $1.  Do you want to try again?",
     "description": "Read Next didn't finish reconnecting to <name of cloud file service, e.g. Dropbox>.  Do you want to try again?"
