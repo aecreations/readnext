@@ -33,7 +33,7 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --color-bkgd: #38383d;
+        --color-bkgd: #1C1B22;
         --color-main-toolbar-text: #f9f9fa;
         --color-toolbar-btn-hover-bkgd: #606060;
         --color-toolbar-btn-active-bkgd: #737373;
@@ -47,7 +47,7 @@
         --url-toolbar-btn-add-link: url("../img/add-link-dk.svg");
         --url-toolbar-btn-add-link-hover: url("../img/add-link-dk.svg");
         --url-empty-sidebar-icon: url("../img/add-link-cta-dk.svg");
-        --url-add-link-icon: url("../img/bookmark-dk.svg");
+        --url-add-link-icon: url("../img/bookmark.svg");
     }
 }
 
@@ -79,7 +79,6 @@ button, label {
     width: 100%;
     height: var(--toolbar-height);
     padding: 2px 4px 2px 4px;
-    background: var(--color-main-toolbar-bkgd);
     color: var(--color-main-toolbar-text);
 }
 
