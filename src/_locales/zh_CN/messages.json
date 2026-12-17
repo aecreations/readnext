@@ -464,6 +464,10 @@
     "message": "在 Firefox 157 及更高版本，地址栏图标、阅读列表侧栏和扩展首选项页面中的用户界面强调色更改为紫色，匹配 Nova 设计",
     "description": "Description of an enhancement or fix in the new version of Read Next"
   },
+  "whatsNew4": {
+    "message": "在使用暗色主题时改善地址栏图标的可见性",
+    "description": "Description of an enhancement or fix in the new version of Read Next"
+  },
   "contribHdg": {
     "message": "贡献!",
     "description": "Contribution call-to-action (CTA) in the What's New page"
