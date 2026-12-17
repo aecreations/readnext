@@ -137,6 +137,11 @@
 }
 
 @media (prefers-color-scheme: dark) {
+    .ae-cntr-tab-picker-mnu .container-tab-btn,
+    #keybd-cxt-menu .row.ae-cntr-tab-picker-mnu > div > button {
+        border-color: var(--color-cxtmenu-border);
+    }
+
     .ae-cntr-tab-picker-mnu .container-tab-btn:hover {
         border-color: var(--color-cxtmenu-menuitem-hover-bkgd) !important;
     }
