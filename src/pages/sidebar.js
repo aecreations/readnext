@@ -676,7 +676,7 @@ async function addReadingListItem(aBookmark)
   favIconCanvas.width = Math.floor(16 * scale);
   favIconCanvas.height = Math.floor(16 * scale);
   favIconCanvas.setAttribute("role", "presentation");
-  
+
   let canvasCtx = favIconCanvas.getContext("2d");
   canvasCtx.scale(scale, scale);
   
@@ -685,10 +685,12 @@ async function addReadingListItem(aBookmark)
     canvasCtx.clearRect(0, 0, 16, 16);
     canvasCtx.drawImage(this, 0, 0, 16, 16);
   };
-  
+
+  let isSiteFavico = false;
   if (gFavIconMap.has(aBookmark.id)) {
     let favIconDataURL = gFavIconMap.get(aBookmark.id);
     img.src = favIconDataURL;
+    isSiteFavico = true;
   }
   else {
     if (addReadingListItem.isDarkMode) {
@@ -697,6 +699,18 @@ async function addReadingListItem(aBookmark)
     else {
       img.src = aeConst.DEFAULT_FAVICON; 
     }
+  }
+
+  // Fix distorted favicon image in gHacks.net
+  // TO DO: Refactor for extensibility if other websites are also affected.
+  let url = new URL(aBookmark.url);
+  if (url.hostname == "www.ghacks.net" && isSiteFavico) {
+    // TO DO: Fix blurred icon.
+    $(favIconCanvas).css({
+      width: "32px",
+      marginLeft: "-8px",
+      marginRight: "-8px",
+    });
   }
 
   let listItemTitle = $("<div>").addClass("reading-list-item-title").text(aBookmark.title);
