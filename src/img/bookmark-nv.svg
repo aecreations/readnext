@@ -4,7 +4,6 @@
   #ico-nv {
     stroke: #3a0f6e;
   }
-
   @media (prefers-color-scheme: dark) {
     #ico-nv {
       stroke: #ededf0;

@@ -5,7 +5,6 @@
     fill: #7543e3;
     stroke: #7543e3;
   }
-
   @media (prefers-color-scheme: dark) {
     #ico-nv {
       fill: #AD8DF0;
