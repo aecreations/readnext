@@ -686,11 +686,11 @@ async function addReadingListItem(aBookmark)
     canvasCtx.drawImage(this, 0, 0, 16, 16);
   };
 
-  let isSiteFavico = false;
+  let isSiteFavIco = false;
   if (gFavIconMap.has(aBookmark.id)) {
     let favIconDataURL = gFavIconMap.get(aBookmark.id);
     img.src = favIconDataURL;
-    isSiteFavico = true;
+    isSiteFavIco = true;
   }
   else {
     if (addReadingListItem.isDarkMode) {
@@ -701,16 +701,8 @@ async function addReadingListItem(aBookmark)
     }
   }
 
-  // Fix distorted favicon image in gHacks.net
-  // TO DO: Refactor for extensibility if other websites are also affected.
-  let url = new URL(aBookmark.url);
-  if (url.hostname == "www.ghacks.net" && isSiteFavico) {
-    // TO DO: Fix blurred icon.
-    $(favIconCanvas).css({
-      width: "32px",
-      marginLeft: "-8px",
-      marginRight: "-8px",
-    });
+  if (isSiteFavIco) {
+    normalizeFavIcon(favIconCanvas, aBookmark.url);
   }
 
   let listItemTitle = $("<div>").addClass("reading-list-item-title").text(aBookmark.title);
@@ -725,6 +717,22 @@ async function addReadingListItem(aBookmark)
   }
 }
 addReadingListItem.isDarkMode = false;
+
+
+
+function normalizeFavIcon(aCanvas, aBookmarkURL)
+{
+  // Fix distorted favicon image in gHacks.net
+  // TO DO: Refactor for extensibility if other websites are also affected.
+  let url = new URL(aBookmarkURL);
+  if (url.hostname == "www.ghacks.net") {
+    $(aCanvas).css({
+      width: "32px",
+      marginLeft: "-8px",
+      marginRight: "-8px",
+    });
+  }
+}
 
 
 function removeReadingListItem(aBookmarkID)
@@ -869,7 +877,7 @@ async function markAsRead(aBookmarkID, aIsRead)
 }
 
 
-function updateFavIcon(aBookmarkID, aFavIconData)
+function updateFavIcon(aBookmarkID, aBookmarkURL, aFavIconData)
 {
   let favIconCanvas = $(`#reading-list > .reading-list-item[data-id="${aBookmarkID}"] > .favicon`)[0];
   let canvasCtx = favIconCanvas.getContext("2d");
@@ -878,8 +886,15 @@ function updateFavIcon(aBookmarkID, aFavIconData)
     canvasCtx.clearRect(0, 0, 16, 16);
     canvasCtx.drawImage(this, 0, 0, 16, 16);
   };
-  
-  img.src = aFavIconData ? aFavIconData : aeConst.DEFAULT_FAVICON;
+
+  if (aFavIconData) {
+    img.src = aFavIconData;
+
+    normalizeFavIcon(favIconCanvas, aBookmarkURL);
+  }
+  else {
+    img.src = aeConst.DEFAULT_FAVICON;
+  }
 }
 
 
@@ -2105,7 +2120,7 @@ browser.runtime.onMessage.addListener(aMessage => {
     // The favicon map is populated before a new bookmark is added, so check
     // that the bookmark exists.
     if (readingListItemExists(aMessage.bookmarkID)) {
-      updateFavIcon(aMessage.bookmarkID, aMessage.iconData);
+      updateFavIcon(aMessage.bookmarkID, aMessage.bookmarkURL, aMessage.iconData);
     }
     break;
 
