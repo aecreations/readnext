@@ -4,6 +4,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+"use strict";
+
+
 const TOOLBAR_HEIGHT = 28;
 
 let gOS;
@@ -13,6 +16,8 @@ let gCustomizeDlg, gRenameDlg, gRenameOtherWndMsgBox, gKeybdCxtMenu;
 let gKeybSelectedIdx = null;
 let gPrefersColorSchemeMedQry;
 let gMsgBarTimerID = null;
+let gContainerTabPicker = new aeContainerTabPicker("cxtmenu-cntr-tab-picker", aeContainerTabPicker.TYPE_JQUERY_CXTMENU);
+let gContainerTabPickerKeybdMnu = new aeContainerTabPicker("kbcxtmnu-cntr-tab-picker", aeContainerTabPicker.TYPE_LIGHTBOX);
 
 // Sidebar actions
 let gCmd = {
@@ -28,10 +33,15 @@ let gCmd = {
     });
   },
 
-  openInNewTab(aBookmarkID, aURL)
+  openInNewTab(aBookmarkID, aURL, aCookieStoreID=null)
   {
     let url = processURL(aURL);
-    browser.tabs.create({url});
+    let tabPpty = {url};
+    if (aCookieStoreID) {
+      tabPpty.cookieStoreId = aCookieStoreID;
+    }
+
+    browser.tabs.create(tabPpty);
   },
 
   openInNewWnd(aBookmarkID, aURL)
@@ -169,10 +179,7 @@ let gCmd = {
 
 
 let gReadingListFilter = {
-  ALL: 0,
-  UNREAD: 1,
-  
-  _filter: 0,
+  _filter: aeConst.FILTER_ALL,
 
   getSelectedFilter()
   {
@@ -187,7 +194,7 @@ let gReadingListFilter = {
 
     this._filter = aFilter;
 
-    if (this._filter == this.UNREAD && gSearchBox.isSearchInProgress()) {
+    if (this._filter == aeConst.FILTER_UNREAD && gSearchBox.isSearchInProgress()) {
       let srchBkmk = await browser.runtime.sendMessage({
         id: "search-bookmarks",
         searchTerms: gSearchBox.getSearchText(),
@@ -205,14 +212,14 @@ let gReadingListFilter = {
     }
     
     let bkmks = await gCmd.getBookmarks();
-    await rebuildReadingList(bkmks, aFilter == this.UNREAD);
+    await rebuildReadingList(bkmks, aFilter == aeConst.FILTER_UNREAD);
 
     if (bkmks.length == 0) {
       toggleSearchBar(false);
       toggleEmptyMsg(true);
     }
     else {
-      if (aFilter == this.UNREAD && isReadingListEmpty() && !isNotFoundMsgVisible()) {
+      if (aFilter == aeConst.FILTER_UNREAD && isReadingListEmpty() && !isNotFoundMsgVisible()) {
         toggleNoUnreadMsg(true);
       }
     }
@@ -361,7 +368,7 @@ let gSearchBox = {
       searchTerms: $("#search-box").val(),
     });
 
-    let unreadOnly = gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD;
+    let unreadOnly = gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD;
     if (unreadOnly) {
       srchResults = srchResults.filter(aItem => aItem.unread);
     }
@@ -414,7 +421,7 @@ let gSearchBox = {
       return;
     }
 
-    let unreadOnly = gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD;
+    let unreadOnly = gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD;
     if (unreadOnly) {
       let unreadBkmks = bkmks.filter(aBkmk => aBkmk.unread);
       if (unreadBkmks.length == 0) {
@@ -434,10 +441,6 @@ $(async () => {
   gOS = document.body.dataset.os = os;
   aeVisual.init(os);
 
-  // UI fix for Firefox 132 and newer.
-  let {version} = await browser.runtime.getBrowserInfo();
-  document.body.dataset.tbarFix = aeVersionCmp("132.0", version) <= 0;
-  
   log(`Read Next: Sidebar width ${window.innerWidth} px`);
 
   let lang = browser.i18n.getUILanguage();
@@ -456,6 +459,21 @@ $(async () => {
   gPrefersColorSchemeMedQry.addEventListener("change", handlePrefersColorSchemeChange);
   addReadingListItem.isDarkMode = gPrefersColorSchemeMedQry.matches;
 
+  let recentFilter;
+  if (gPrefs.saveFilter) {
+    recentFilter = gPrefs.filter;
+    $("#filter-all, #filter-unread").prop("checked", false);
+    if (recentFilter == aeConst.FILTER_UNREAD) {
+      $("#filter-unread").prop("checked", true);
+    }
+    else {
+      $("#filter-all").prop("checked", true);
+    }
+  }
+  else {
+    $("#filter-all").prop("checked", true);
+  }
+
   try {
     await initReadingList();
   }
@@ -465,10 +483,31 @@ $(async () => {
     return;
   }
 
-  initAddLinkBtn();
+  if (gPrefs.saveFilter) {
+    if (gPrefs.syncEnabled) {
+      // Put the following in a timeout handler to allow the sync progress bar
+      // to appear.
+      setTimeout(async () => {
+        await gReadingListFilter.setFilter(recentFilter);
+      }, 100);
+    }
+    else {
+      await gReadingListFilter.setFilter(recentFilter);
+    }
+  }
+
+  await initAddLinkBtn();
+
+  let cxtIdents = [];
+  if (browser.contextualIdentities) {
+    cxtIdents = await browser.contextualIdentities.query({});
+  }
+
   initContextMenu.showManualSync = gPrefs.syncEnabled;
   initContextMenu.showOpenInPrivBrws = await browser.extension.isAllowedIncognitoAccess();
+  initContextMenu.cxtIdents = cxtIdents;
   initContextMenu();
+
   initDialogs();
 
   // Show update message bar if Read Next was just updated.
@@ -490,6 +529,8 @@ $(async () => {
     "add-link-hover.svg",
     "add-link-dk.svg"
   );
+
+  toggleAccentColor(gPrefs.useAccentColor);
 
   aeInterxn.suppressBrowserContextMenu();
   if (gPrefs.defDlgBtnFollowsFocus) {
@@ -635,7 +676,7 @@ async function addReadingListItem(aBookmark)
   favIconCanvas.width = Math.floor(16 * scale);
   favIconCanvas.height = Math.floor(16 * scale);
   favIconCanvas.setAttribute("role", "presentation");
-  
+
   let canvasCtx = favIconCanvas.getContext("2d");
   canvasCtx.scale(scale, scale);
   
@@ -644,10 +685,12 @@ async function addReadingListItem(aBookmark)
     canvasCtx.clearRect(0, 0, 16, 16);
     canvasCtx.drawImage(this, 0, 0, 16, 16);
   };
-  
+
+  let isSiteFavIco = false;
   if (gFavIconMap.has(aBookmark.id)) {
     let favIconDataURL = gFavIconMap.get(aBookmark.id);
     img.src = favIconDataURL;
+    isSiteFavIco = true;
   }
   else {
     if (addReadingListItem.isDarkMode) {
@@ -656,6 +699,10 @@ async function addReadingListItem(aBookmark)
     else {
       img.src = aeConst.DEFAULT_FAVICON; 
     }
+  }
+
+  if (isSiteFavIco) {
+    normalizeFavIcon(favIconCanvas, aBookmark.url);
   }
 
   let listItemTitle = $("<div>").addClass("reading-list-item-title").text(aBookmark.title);
@@ -672,13 +719,29 @@ async function addReadingListItem(aBookmark)
 addReadingListItem.isDarkMode = false;
 
 
+
+function normalizeFavIcon(aCanvas, aBookmarkURL)
+{
+  // Fix distorted favicon image in gHacks.net
+  // TO DO: Refactor for extensibility if other websites are also affected.
+  let url = new URL(aBookmarkURL);
+  if (url.hostname == "www.ghacks.net") {
+    $(aCanvas).css({
+      width: "32px",
+      marginLeft: "-8px",
+      marginRight: "-8px",
+    });
+  }
+}
+
+
 function removeReadingListItem(aBookmarkID)
 {
   let bkmkElt = $(`.reading-list-item[data-id="${aBookmarkID}"]`);
   bkmkElt.fadeOut(800, function () {
     this.remove();
     if (isReadingListEmpty()) {
-      if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD) {
+      if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD) {
         gSearchBox.reset();
       }
       else {
@@ -768,7 +831,7 @@ async function markAsRead(aBookmarkID, aIsRead)
     listItem.removeClass(cls);
     listItem.attr("data-unread", false);
 
-    if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD
+    if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD
         && gPrefs.autoUpdateUnreadFilter) {
       listItem.fadeOut(200, async () => {
         let numUnreadItems = $("#reading-list").children().filter(":visible").length;
@@ -795,12 +858,12 @@ async function markAsRead(aBookmarkID, aIsRead)
   else {
     // Item was marked as unread.
     let selectedFilter = gReadingListFilter.getSelectedFilter();
-    if (selectedFilter == gReadingListFilter.UNREAD && gPrefs.autoUpdateUnreadFilter) {
+    if (selectedFilter == aeConst.FILTER_UNREAD && gPrefs.autoUpdateUnreadFilter) {
       toggleNoUnreadMsg(false);
       toggleNotFoundMsg(false);
 
       let bkmks = await gCmd.getBookmarks();
-      await rebuildReadingList(bkmks, selectedFilter == gReadingListFilter.UNREAD);
+      await rebuildReadingList(bkmks, selectedFilter == aeConst.FILTER_UNREAD);
 
       if (gSearchBox.isSearchInProgress()) {
         gSearchBox.updateSearch();
@@ -814,7 +877,7 @@ async function markAsRead(aBookmarkID, aIsRead)
 }
 
 
-function updateFavIcon(aBookmarkID, aFavIconData)
+function updateFavIcon(aBookmarkID, aBookmarkURL, aFavIconData)
 {
   let favIconCanvas = $(`#reading-list > .reading-list-item[data-id="${aBookmarkID}"] > .favicon`)[0];
   let canvasCtx = favIconCanvas.getContext("2d");
@@ -823,8 +886,15 @@ function updateFavIcon(aBookmarkID, aFavIconData)
     canvasCtx.clearRect(0, 0, 16, 16);
     canvasCtx.drawImage(this, 0, 0, 16, 16);
   };
-  
-  img.src = aFavIconData ? aFavIconData : aeConst.DEFAULT_FAVICON;
+
+  if (aFavIconData) {
+    img.src = aFavIconData;
+
+    normalizeFavIcon(favIconCanvas, aBookmarkURL);
+  }
+  else {
+    img.src = aeConst.DEFAULT_FAVICON;
+  }
 }
 
 
@@ -1169,7 +1239,7 @@ function initDialogs()
     $("#cmd-mark-unread").text(unreadLabel);
 
     // Initial checked item
-    if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD) {
+    if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD) {
       $("#cmd-show-all").removeClass("context-menu-icon-checked");
       $("#cmd-show-unread").addClass("context-menu-icon-checked");
     }
@@ -1207,10 +1277,14 @@ function initDialogs()
     else {
       this._dlgElt.css({top: "100px"});
     }
+
+    this.selectedBkmk.classList.add("keybd-cxt-menu-active");
   };
 
   gKeybdCxtMenu.onUnload = function ()
   {
+    this.selectedBkmk.classList.remove("keybd-cxt-menu-active");
+
     $("#lightbox-bkgrd-ovl").removeClass("keyb-cxt-mnu-ovl").off("click.keybCxtMnu");
     this._focusedIdx = null;
   };
@@ -1219,10 +1293,38 @@ function initDialogs()
 
 function initContextMenu()
 {
+  // Custom menu command for container tab picker.
+  $.contextMenu.types.aeContainerTabPicker = function (aItem, aOpt, aRoot)
+  {
+    gContainerTabPicker.init(this, initContextMenu.cxtIdents);
+
+    this.on("click", "li", aEvent => {
+      let btn = aEvent.target;
+      if (btn.tagName == "SPAN") {
+        btn = aEvent.target.parentNode;
+      }
+      else if (btn.tagName == "IMG") {
+        btn = aEvent.target.parentNode.parentNode;
+      }
+
+      let bkmkElt = aOpt.$trigger[0];
+      log(`Read Next::sidebar.js: Selected link URL: ${bkmkElt.dataset.url}\nOpening in "${btn.dataset.cntrName}" tab container (${btn.dataset.cookieStoreId}).`);
+      gCmd.openInNewTab(bkmkElt.dataset.id, bkmkElt.dataset.url, btn.dataset.cookieStoreId);
+      gPrefs.closeSidebarAfterNav && browser.sidebarAction.close();
+      
+      return false;
+    });
+  };
+
   // Empty content area in the sidebar
   $.contextMenu({
     selector: "#scroll-content:not(:has(.welcome-banner))",
     className: "default-cxt-menu",
+
+    animation: {
+      hide: "fadeOut",
+      animateOnReopen: false
+    },
 
     events: {
       activated(aOptions)
@@ -1250,7 +1352,7 @@ function initContextMenu()
         },
         icon(aOpt, aItemElement, aItemKey, aItem) {
           aItemElement.removeClass("context-menu-icon-checked")
-          if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.ALL) {
+          if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_ALL) {
             return "context-menu-icon-checked";
           }
         },
@@ -1263,7 +1365,7 @@ function initContextMenu()
         },
         icon(aOpt, aItemElement, aItemKey, aItem) {
           aItemElement.removeClass("context-menu-icon-checked")
-          if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD) {
+          if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD) {
             return "context-menu-icon-checked";
           }
         },
@@ -1283,6 +1385,11 @@ function initContextMenu()
   $.contextMenu({
     selector: ".reading-list-item",
     className: "reading-list-cxt-menu",
+
+    animation: {
+      hide: "fadeOut",
+      animateOnReopen: false
+    },
 
     events: {
       activated(aOptions)
@@ -1314,6 +1421,18 @@ function initContextMenu()
           gPrefs.closeSidebarAfterNav && browser.sidebarAction.close();
         }
       },
+      // Custom command.
+      openInNewContainerTab: {
+        type: "aeContainerTabPicker",
+        className: "ae-menuitem",
+        visible(aItemKey, aOpt) {
+          return (!!browser.contextualIdentities && initContextMenu.cxtIdents.length > 0);
+        },
+        callback(aKey, aOpt) {
+          // Blank callback needed for the menu to close on click.
+        }
+      },
+
       openInNewWnd: {
         name: browser.i18n.getMessage("mnuOpenNewWnd"),
         className: "ae-menuitem",
@@ -1414,7 +1533,7 @@ function initContextMenu()
         },
         icon(aOpt, aItemElement, aItemKey, aItem) {
           aItemElement.removeClass("context-menu-icon-checked")
-          if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.ALL) {
+          if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_ALL) {
             return "context-menu-icon-checked";
           }
         },
@@ -1427,7 +1546,7 @@ function initContextMenu()
         },
         icon(aOpt, aItemElement, aItemKey, aItem) {
           aItemElement.removeClass("context-menu-icon-checked")
-          if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD) {
+          if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD) {
             return "context-menu-icon-checked";
           }
         },
@@ -1445,9 +1564,14 @@ function initContextMenu()
 
   aeInterxn.initContextMenuAriaRoles(".default-cxt-menu");
   aeInterxn.initContextMenuAriaRoles(".reading-list-cxt-menu");
+
+  gContainerTabPickerKeybdMnu.init($("#kbcxtmnu-cntr-tab-picker"), initContextMenu.cxtIdents);
+  // Handle click on each button in the container tab picker.
+  $("#kbcxtmnu-cntr-tab-picker button").on("click", handleNewContainerTabKeybdMenuClick);
 }
 initContextMenu.showManualSync = false;
 initContextMenu.showOpenInPrivBrws = false;
+initContextMenu.cxtIdents = [];
 
 
 function setCustomizations()
@@ -1484,9 +1608,29 @@ async function handlePrefersColorSchemeChange(aMediaQuery)
 {
   let bkmks = await gCmd.getBookmarks();
   if (bkmks.length > 0) {
-    let unreadOnly = gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD;
+    let unreadOnly = gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD;
     await rebuildReadingList(bkmks, unreadOnly);
   }
+}
+
+
+function handleNewContainerTabKeybdMenuClick(aEvent)
+{
+  let btn = aEvent.target;
+  if (btn.tagName == "SPAN") {
+    btn = aEvent.target.parentNode;
+  }
+  else if (btn.tagName == "IMG") {
+    btn = aEvent.target.parentNode.parentNode;
+  }
+
+  let rdgListItems = $("#reading-list").children();
+  let bkmkElt = rdgListItems.get(gKeybSelectedIdx);
+  log(`Read Next::sidebar.js: handleNewContainerTabKeybdMenuClick(): Selected link URL: ${bkmkElt.dataset.url}\nOpening in "${btn.dataset.cntrName}" tab container (${btn.dataset.cookieStoreId}).`);
+  gCmd.openInNewTab(bkmkElt.dataset.id, bkmkElt.dataset.url, btn.dataset.cookieStoreId);
+  gPrefs.closeSidebarAfterNav && browser.sidebarAction.close();
+
+  gKeybdCxtMenu.close();
 }
 
 
@@ -1596,9 +1740,14 @@ function toggleSearchBar(aIsVisible)
 }
 
 
-function handleFilterSelection(aEvent)
+async function handleFilterSelection(aEvent)
 {
-  gReadingListFilter.setFilter(aEvent.target.value);
+  let filter = aEvent.target.value;
+  await gReadingListFilter.setFilter(filter);
+
+  if (gPrefs.saveFilter) {
+    await aePrefs.setPrefs({filter});
+  }
 }
 
 
@@ -1873,6 +2022,28 @@ function makeLastItemVisible(aHighlightItem=false)
 }
 
 
+async function updateContainerTabPicker()
+{
+  if (browser.contextualIdentities) {
+    let cxtIdents = await browser.contextualIdentities.query({});
+    gContainerTabPicker.update($(".context-menu-item.ae-cntr-tab-picker-mnu"), cxtIdents);
+    gContainerTabPickerKeybdMnu.update($("#kbcxtmnu-cntr-tab-picker"), cxtIdents);
+
+    // Reinitialize click event handlers on container tab buttons.
+    $("#kbcxtmnu-cntr-tab-picker button").on("click", handleNewContainerTabKeybdMenuClick);
+
+    initContextMenu.cxtIdents = cxtIdents;
+  }
+}
+
+
+function toggleAccentColor(aIsEnabled)
+{
+  aeVisual.enableAccentColor(aIsEnabled);
+  document.body.dataset.nova = aIsEnabled;
+}
+
+
 //
 // Event handlers
 //
@@ -1928,7 +2099,7 @@ browser.runtime.onMessage.addListener(aMessage => {
 
     if (aMessage.bookmarks.length == 0) {
       toggleSearchBar(false);
-      if (gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD) {
+      if (gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD) {
         gSearchBox.reset();
       }
       else {
@@ -1940,7 +2111,7 @@ browser.runtime.onMessage.addListener(aMessage => {
       break;
     }
 
-    let unreadOnly = gReadingListFilter.getSelectedFilter() == gReadingListFilter.UNREAD;
+    let unreadOnly = gReadingListFilter.getSelectedFilter() == aeConst.FILTER_UNREAD;
     rebuildReadingList(aMessage.bookmarks, unreadOnly);
     break;
 
@@ -1949,7 +2120,7 @@ browser.runtime.onMessage.addListener(aMessage => {
     // The favicon map is populated before a new bookmark is added, so check
     // that the bookmark exists.
     if (readingListItemExists(aMessage.bookmarkID)) {
-      updateFavIcon(aMessage.bookmarkID, aMessage.iconData);
+      updateFavIcon(aMessage.bookmarkID, aMessage.bookmarkURL, aMessage.iconData);
     }
     break;
 
@@ -2009,6 +2180,10 @@ browser.runtime.onMessage.addListener(aMessage => {
 
   case "whats-new-pg-opened":
     hideMessageBar("#upgrade-msgbar");
+    break;
+
+  case "toggle-accent-color":
+    toggleAccentColor(aMessage.isEnabled);
     break;
 
   default:
@@ -2275,6 +2450,19 @@ $(window).on("keydown", aEvent => {
       gKeybdCxtMenu.showModal();
     }
   }
+});
+
+
+browser.contextualIdentities.onCreated.addListener(async (aChangeInfo) => {
+  await updateContainerTabPicker();
+});
+
+browser.contextualIdentities.onRemoved.addListener(async (aChangeInfo) => {
+  await updateContainerTabPicker();
+});
+
+browser.contextualIdentities.onUpdated.addListener(async (aChangeInfo) => {
+  await updateContainerTabPicker();
 });
 
 

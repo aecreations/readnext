@@ -192,14 +192,14 @@
     "description": "Context menu item in reading list sidebar for opening link in a new browser tab"
   },
 
-  "mnuOpenCurrTab": {
-    "message": "Open In Current Tab",
-    "description": "Context menu item in reading list sidebar for opening link in current browser tab (alternate title)"
-  },
-
   "mnuOpen": {
     "message": "Open",
     "description": "Context menu item in reading list sidebar for opening link in current browser tab"
+  },
+
+  "mnuOpenCntrTab": {
+    "message": "Open In New Container Tab:",
+    "description": "Label for the container tab picker in the reading list sidebar"
   },
   
   "mnuOpenNewWnd": {
@@ -422,6 +422,11 @@
     "description": "Checkbox option in the extension preferences page"
   },
 
+  "prefUseNova": {
+    "message": "Use Firefox accent color",
+    "description": "Checkbox option in the extension preferences page"
+  },
+
   "prefAutoDel": {
     "message": "Delete link when read",
     "description": "Checkbox option in the extension preferences page"
@@ -483,7 +488,7 @@
   },
 
   "aboutBtn": {
-    "message": "About…",
+    "message": "About",
     "description": "Button label for showing the About dialog in extension preferences page"
   },
 
@@ -559,22 +564,42 @@
 
   "whatsNew": {
     "message": "What’s New",
-    "description": "What's New page (appears after upgrading Read Next)"
+    "description": "Heading of the What's New page (appears after upgrading Read Next)"
   },
 
   "whatsNew1": {
-    "message": "You can now sync your reading list using Google Drive or Microsoft OneDrive.  Dropbox continues to be available as an option for syncing",
+    "message": "Reading list links can now be opened in a new container tab",
+    "description": "Description of an enhancement or fix in the new version of Read Next"
+  },
+
+  "whatsNew2": {
+    "message": "The last-selected filter (all or unread) is automatically selected when the sidebar is opened",
+    "description": "Description of an enhancement or fix in the new version of Read Next"
+  },
+
+  "whatsNew3": {
+    "message": "On Firefox 157 and newer, the user interface accent color in the address bar icon, reading list sidebar and extension preferences page is changed to purple, matching the Nova design",
+    "description": "Description of an enhancement or fix in the new version of Read Next"
+  },
+
+  "whatsNew4": {
+    "message": "Improved visibility of the address bar icon when using dark color themes",
     "description": "Description of an enhancement or fix in the new version of Read Next"
   },
 
   "contribHdg": {
     "message": "Contribute!",
-    "description": "Contribution CTA in the What's New page"
+    "description": "Contribution call-to-action (CTA) in the What's New page"
   },
 
   "contribCTA": {
     "message": "Support the development of Read Next by <a href=\"$1\">making a donation</a>.",
     "description": "Call to action message in the What's New page, encouraging users to make a donation"
+  },
+
+  "donate": {
+    "message": "Donate Today",
+    "description": "Donate button in the What's New page"
   },
 
   "linkBlog": {

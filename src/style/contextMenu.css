@@ -20,16 +20,16 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-	--color-cxtmenu-bkgd: #4a4a4f;
-	--color-cxtmenu-border: #80808f;
-	--color-cxtmenu-text: #f9f9fa;
-	--color-cxtmenu-menuitem-active-bkgd: #737373;
-	--color-cxtmenu-menuitem-hover-bkgd: #606060;
-	--color-cxtmenu-menuitem-hover-text: #fff;
-	--color-cxtmenu-separator: #80808f;
+        --color-cxtmenu-bkgd: #4a4a4f;
+        --color-cxtmenu-border: #80808f;
+        --color-cxtmenu-text: #f9f9fa;
+        --color-cxtmenu-menuitem-active-bkgd: #737373;
+        --color-cxtmenu-menuitem-hover-bkgd: #606060;
+        --color-cxtmenu-menuitem-hover-text: #fff;
+        --color-cxtmenu-separator: #80808f;
 
-	--url-contextmenu-checked-img: url("../img/checked-dk.svg");
-	--url-contextmenu-submenu-arrow: url("../img/submenu-arrow-dk.svg");
+        --url-contextmenu-checked-img: url("../img/checked-dk.svg");
+        --url-contextmenu-submenu-arrow: url("../img/submenu-arrow-dk.svg");
     }
 }
 
@@ -37,7 +37,7 @@
 /* jQuery contextMenu CSS overrides */
 .context-menu-list {
     padding: 6px 0;
-    border-radius: 4px;
+    border-radius: 6px;
     border: 1px solid var(--color-cxtmenu-border);
     box-shadow: 0 2px 5px var(--color-cxtmenu-shadow);
     background-color: var(--color-cxtmenu-bkgd);

@@ -4,6 +4,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+"use strict";
+
+
 let aeReadingList = {
   _db: null,
   
@@ -85,16 +88,17 @@ let aeReadingList = {
   async setFavIcon(aBookmarkID, aIconData)
   {
     let db = this._getDB();
-
     await db.favicons.put({
       id: aBookmarkID,
       iconData: aIconData,
     });
 
+    let bkmk = await this.get(aBookmarkID);
     try {
       await browser.runtime.sendMessage({
         id: "favicon-saved",
         bookmarkID: aBookmarkID,
+        bookmarkURL: bkmk.url,
         iconData: aIconData,
       });
     }
@@ -169,7 +173,6 @@ let aeReadingList = {
   async findByTitle(aSearchTerm)
   {
     let rv;
-    let db = this._getDB();
     let bkmks = await this.getAll();
     let regex = new RegExp(aSearchTerm, "iu");
 

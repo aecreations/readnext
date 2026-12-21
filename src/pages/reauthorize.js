@@ -3,12 +3,13 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+"use strict";
+
 
 let gPgInfo = {
   tabID: null,
   wndID: null,
 };
-
 
 // Page initialization
 $(async () => {
@@ -19,7 +20,10 @@ $(async () => {
 
   let tab = await browser.tabs.getCurrent();
   gPgInfo.tabID = tab.id;
-  gPgInfo.wndID = tab.windowId;  
+  gPgInfo.wndID = tab.windowId;
+
+  let useAccentColor = await aePrefs.getPref("useAccentColor");
+  aeVisual.enableAccentColor(useAccentColor);
 
   let backnd = getFileHostID();
   reauthorize(backnd);  

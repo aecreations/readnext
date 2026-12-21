@@ -2,14 +2,14 @@
   "manifest_version": 2,
   "name": "__MSG_extName__",
   "description": "__MSG_extDesc__",
-  "version": "1.6.5",
+  "version": "2.0",
   "author": "AE Creations",
   "homepage_url": "https://aecreations.io/readnext/index.php",
 
   "browser_specific_settings": {
     "gecko": {
       "id": "readnext@aecreations.github.io",
-      "strict_min_version": "128.0",
+      "strict_min_version": "153.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
@@ -25,6 +25,8 @@
 
   "permissions": [
     "alarms",
+    "contextualIdentities",
+    "cookies",
     "identity",
     "menus",
     "notifications",
@@ -63,14 +65,14 @@
     "default_area": "navbar",
     "theme_icons": [
       {
-	"light": "img/readnext-tb-dk.svg",
-	"dark": "img/readnext-tb.svg",
-	"size": 16
+        "light": "img/readnext-tb-dk.svg",
+        "dark": "img/readnext-tb.svg",
+        "size": 16
       },
       {
-	"light": "img/readnext-tb-dk.svg",
-	"dark": "img/readnext-tb.svg",
-	"size": 32
+        "light": "img/readnext-tb-dk.svg",
+        "dark": "img/readnext-tb.svg",
+        "size": 32
       }
     ]
   },

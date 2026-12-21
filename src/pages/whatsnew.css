@@ -20,16 +20,16 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-	--url-bkgd-img: none;
-	--color-bkgd: #1a1a1e;
-	--color-main-border: #0c0c0d;
-	--color-main-bkgd: #2a2a2e;
-	--color-main-border-shadow: #0c0c0d;
-	--color-secondary-text: #f9f9fa;
-	--color-contrib-cta-bkgd: #003070;
-	--color-contrib-cta-border: #17437D;
-	--url-contrib-cta-img: url("../img/donate-dk.svg");
-	--url-amo-img: url("../img/addons-logo-blue.svg");
+        --url-bkgd-img: none;
+        --color-bkgd: #1a1a1e;
+        --color-main-border: #0c0c0d;
+        --color-main-bkgd: #2a2a2e;
+        --color-main-border-shadow: #0c0c0d;
+        --color-secondary-text: #f9f9fa;
+        --color-contrib-cta-bkgd: #003070;
+        --color-contrib-cta-border: #17437D;
+        --url-contrib-cta-img: url("../img/donate-dk.svg");
+        --url-amo-img: url("../img/addons-logo-blue.svg");
     }
 }
 
@@ -70,11 +70,9 @@ li {
 }
 
 button {
-    min-width: 132px;
     height: 32px;
-    margin-bottom: 0;
-    margin-left: 10px;
-    padding: 0 24px 0;
+    padding: 0 18px;
+    border-radius: 16px;
     font-size: 15px;
 }
 
@@ -121,8 +119,9 @@ button {
     margin-top: 24px;
     padding-right: 16px;
     padding-left: 64px;
+    padding-bottom: 16px;
     border: 1px solid var(--color-contrib-cta-border);
-    border-radius: 4px;
+    border-radius: 8px;
 
     background-color: var(--color-contrib-cta-bkgd);
     background-image: var(--url-contrib-cta-img);
@@ -173,4 +172,13 @@ button {
 #dlg-btns {
     margin-top: 32px;
     text-align: center;
+}
+
+#dlg-btns button {
+    min-width: 140px;
+    height: 36px;
+    margin-bottom: 0;
+    margin-left: 10px;
+    padding: 0 32px 0;
+    border-radius: 18px;
 }

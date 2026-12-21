@@ -3,11 +3,19 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+"use strict";
+
+
 // These globals are used only briefly or during initialization, so they don't
 // need to be saved to extension storage.
 let gVerUpdateType = null;
 let gShowUpdateBanner = false;
 let gAutoOpenConnectWiz = false;
+let gPrefersColorSchemeMedQry;
+
+// For the browser context menu.
+let gLastMenuInstID = 0;
+let gNextMenuInstID = 1;
 
 let gFileHostReauthorizer = {
   async showPrompts()
@@ -149,6 +157,11 @@ void async function ()
     await aePrefs.setKauaiPrefs(prefs);
   }
 
+  if (! aePrefs.hasKawaiPrefs(prefs)) {
+    log("Initializing 2.0 user preferences.");
+    await aePrefs.setKawaiPrefs(prefs);
+  }
+
   init(prefs);
 }();
 
@@ -166,6 +179,11 @@ async function init(aPrefs)
   let prefsStrKey = "mnuPrefs";
   if (platform.os == "win") {
     prefsStrKey = "mnuPrefsWin";
+  }
+
+  // Turn on Firefox Nova accent colors on Firefox 157 and newer.
+  if (aeVersionCmp(brws.version, "157.0") >= 0 && aPrefs.useAccentColor === null) {
+    await aePrefs.setPrefs({useAccentColor: true});
   }
 
   aeReadingList.init();
@@ -188,6 +206,11 @@ async function init(aPrefs)
   });
 
   setUICustomizations(aPrefs);
+
+  // Handle changes to Dark Mode system setting.
+  gPrefersColorSchemeMedQry = window.matchMedia("(prefers-color-scheme: dark)");
+  await handlePrefersColorSchemeChange(gPrefersColorSchemeMedQry);
+  gPrefersColorSchemeMedQry.addEventListener("change", handlePrefersColorSchemeChange);
 
   // Initialize integration with browser
   let tabs = await browser.tabs.query({active: true});
@@ -236,6 +259,15 @@ async function setUICustomizations(aPrefs)
     }
     catch {}
   }
+}
+
+
+async function handlePrefersColorSchemeChange(aMediaQuery)
+{
+  log("Read Next: handlePrefersColorSchemeChange() event handler");
+
+  let [actvTab] = await browser.tabs.query({active: true, currentWindow: true});
+  await showPageAction(actvTab);
 }
 
 
@@ -617,18 +649,20 @@ async function togglePageActionIcon(aIsBookmarked, aTab=null)
   
   let title = {title: null};
   let icon = {};
+  let useAccentColor = await aePrefs.getPref("useAccentColor");
+  let sfx = useAccentColor ? "-nv" : '';
 
   if (aIsBookmarked) {
     icon.path = {
-      16: "img/bookmarked.svg",
-      32: "img/bookmarked.svg",
+      16: `img/bookmarked${sfx}.svg`,
+      32: `img/bookmarked${sfx}.svg`,
     };
     title.title = browser.i18n.getMessage("deleteBkmk");
   }
   else {
     icon.path = {
-      16: "img/bookmark.svg",
-      32: "img/bookmark.svg",
+      16: `img/bookmark${sfx}.svg`,
+      32: `img/bookmark${sfx}.svg`,
     };
   }
 
@@ -1179,6 +1213,26 @@ browser.menus.onClicked.addListener(async (aInfo, aTab) => {
     await pushLocalChanges();
   }
   catch {}
+});
+
+
+browser.menus.onShown.addListener(async (aInfo, aTab) => {
+  let menuInstID = gNextMenuInstID++;
+  gLastMenuInstID = menuInstID;
+
+  let showCxtMenu = await aePrefs.getPref("showCxtMenu");
+  let bkmk = await getBookmarkFromTab(aTab);
+
+  if (menuInstID != gLastMenuInstID) {
+    return;
+  }
+
+  if (showCxtMenu && !bkmk) {
+    let enabled = isSupportedURL(aTab.url);
+    browser.menus.update("ae-readnext-add-bkmk", {enabled});
+    browser.menus.update("ae-readnext-add-bkmk-for-link", {enabled});
+    browser.menus.refresh();
+  }
 });
 
 

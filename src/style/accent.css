@@ -1,0 +1,246 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+:root {
+    --accent-color: #7543e3;
+    --accent-color-btn-bkgd: #fcf5f0;
+    --accent-color-btn-border: #ad8df0;
+    --accent-color-btn-hover-bkgd: #e4d7fc;
+    --accent-color-btn-hover-border: #9168e9;
+    --accent-color-btn-active-bkgd: #c8b2f6;
+    --accent-color-btn-active-border: var(--accent-color);
+
+    --accent-color-hover-bkgd: hsl(from var(--accent-color) h s calc(l - 8));
+    --accent-color-active-bkgd: hsl(from var(--accent-color) h s calc(l - 16));
+    --accent-color-border: hsl(from var(--accent-color) h s calc(l - 12));
+    --accent-color-hover-border: hsl(from var(--accent-color) h s calc(l - 20));
+    --accent-color-active-border: hsl(from var(--accent-color) h s calc(l - 32));
+    --accent-color-focus-outline: hsl(from var(--accent-color) h s calc(l + 30));
+    --accent-color-btn-focus-outline: hsl(from var(--accent-color) h s calc(l + 16));
+    --accent-color-tbox-border: var(--accent-color);
+    --accent-color-radio-border: var(--accent-color);
+    --color-default-btn-active: var(--accent-color-active-bkgd);
+    --color-default-btn-border-active: #3A0F6E;
+
+    --color-nova-main-toolbar-bkgd: linear-gradient(to right, #F1E7F8 0%, #FCF5F0 100%);
+    --color-hyperlink: var(--accent-color);
+    --color-hyperlink-active: #210340;
+    --color-hyperlink-underline: #AD8DF0;
+
+    /* Reading list sidebar */
+    --color-bkmk-hover-bkgd: #E4D7FC;
+    --color-bkmk-active-bkgd: #C8B2F6;
+
+    /* Chooser widget in extension preferences page */
+    --color-chooser-icon: #f1e7f8;
+    --color-chooser-icon-border: #c8b2f6;
+    --color-chooser-selected-icon: #ffeafe;
+    --color-chooser-selected-icon-border: #AD8DF0;
+    --color-chooser-active-icon: #c8b2f6;
+    --color-chooser-active-icon-border: var(--color-chooser-selected-icon-border);
+    --color-chooser-deselected-icon-border: var(--accent-color-focus-outline);
+    --color-chooser-focused-border: var(--accent-color-btn-focus-outline);
+    --color-chooser-focused-shadow: var(--accent-color-focus-outline);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --accent-color-btn-bkgd: #4a4a4f;
+        --accent-color-btn-border: #4a4a4f;
+        --accent-color-btn-hover-bkgd: #606060;
+        --accent-color-btn-hover-border: #606060;
+        --accent-color-btn-active-bkgd: #737373;
+        --accent-color-btn-active-border: #737373;
+        --color-nova-main-toolbar-bkgd: linear-gradient(to right, #2b2156 0%, #330505 100%);
+        --color-default-btn-active: var(--accent-color-active-bkgd);
+        --color-default-btn-border-active: var(--accent-color-active-bkgd);
+
+        --color-hyperlink: #C8B2F6;
+        --color-hyperlink-active: #EBDFFA;
+        --color-hyperlink-underline: #AD8DF0;
+
+        /* Reading list sidebar */
+        --color-bkmk-hover-bkgd: #7543E3;
+        --color-bkmk-active-bkgd: #9168E9;
+
+        /* Chooser widget */
+        --color-chooser-bkgd: var(--color-bkgd);
+        --color-chooser-icon: #7543E3;
+        --color-chooser-icon-border: #3a0f6e;
+        --color-chooser-selected-icon: #9168e9;
+        --color-chooser-selected-icon-border: #7543E3;
+        --color-chooser-active-icon: #AD8DF0;
+        --color-chooser-active-icon-border: #9168E9;
+        --color-chooser-deselected-icon-border: #6132BC;
+    }
+}
+
+
+a {
+    color: var(--color-hyperlink);
+    text-decoration: underline var(--color-hyperlink-underline);
+}
+
+button,
+select.browser-style {
+    border: 1px solid var(--accent-color-btn-border);
+    background-color: var(--accent-color-btn-bkgd);
+}
+
+button.browser-style:hover:not(.pressed):not(:disabled):not(.focused),
+select.browser-style:hover:not(.pressed):not(:disabled):not(.focused) {
+    border: 1px solid var(--accent-color-btn-hover-border);
+    background-color: var(--accent-color-btn-hover-bkgd);
+}
+
+button:hover,
+select.browser-style:hover {
+    border: 1px solid var(--accent-color-btn-hover-border);
+    background-color: var(--accent-color-btn-hover-bkgd);
+}
+
+button:active {
+    border: 1px solid var(--accent-color-btn-active-border) !important;
+    background-color: var(--accent-color-btn-active-bkgd);
+}
+
+select.browser-style:active {
+    border: 1px solid var(--accent-color-btn-active-border) !important;
+    background-color: var(--accent-color-btn-active-bkgd) !important;
+}
+
+button.default {
+    border: 1px solid var(--accent-color);
+    background-color: var(--accent-color);
+}
+
+button.default:hover {
+    border: 1px solid transparent;
+    background-color: var(--accent-color-hover-bkgd);
+}
+
+button.default:active {
+    border: 1px solid var(--color-default-btn-border-active) !important;
+    background-color: var(--color-default-btn-active);
+}
+
+button.default:active:-moz-focusring:not(:disabled) {
+    border: 1px solid var(--color-bkgd) !important;
+}
+
+.browser-style > input[type="checkbox"]:hover:active:not(:checked):not(:disabled),
+.browser-style.pressed > input[type="checkbox"]:hover:active:not(:checked):not(:disabled) {
+    border-width: 2px;
+}
+
+.browser-style > input[type="checkbox"]:checked,
+.browser-style > input[type="checkbox"]:checked:hover,
+.browser-style.hover > input[type="checkbox"]:checked:not(:active),
+.browser-style > input[type="checkbox"]:checked:hover:active,
+.browser-style.pressed > input[type="checkbox"]:checked:not(:active) {
+    background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE2IDE2IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im03LjcgMTIuOWMtMC4zIDAuNC0wLjkgMC41LTEuMyAwLjFsLTMuMi0zLjJjLTAuNC0wLjQtMC40LTEuMiAwLTEuNnMxLjItMC40IDEuNiAwbDIuMSAyLjEgNC4yLTUuOWMwLjQtMC41IDEuMS0wLjYgMS42LTAuMyAwLjUgMC40IDAuNiAxLjEgMC4zIDEuNnoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=");
+}
+
+.browser-style > input[type="checkbox"]:checked {
+    border: 1px solid var(--accent-color-border);
+    background-color: var(--accent-color);
+}
+
+.browser-style > input[type="checkbox"]:checked:hover,
+.browser-style.hover > input[type="checkbox"]:checked:not(:active) {
+    background-color: var(--accent-color-hover-bkgd);
+}
+
+.browser-style > input[type="checkbox"]:checked:hover:not(:disabled) {
+    border-color: var(--accent-color-hover-border);
+}
+
+.browser-style > input[type="checkbox"]:checked:hover:active,
+.browser-style.pressed > input[type="checkbox"]:checked:not(:active) {
+    background-color: var(--accent-color-active-bkgd);
+}
+
+.browser-style > input[type="checkbox"]:checked:hover:active:not(:disabled) {
+    border-color: var(--accent-color-active-border);
+}
+
+.browser-style > input[type="checkbox"].checkbox-s:checked,
+.browser-style > input[type="checkbox"].checkbox-s:checked:hover,
+.browser-style.hover > input[type="checkbox"].checkbox-s:checked:not(:active),
+.browser-style > input[type="checkbox"].checkbox-s:checked:hover:active,
+.browser-style.pressed > input[type="checkbox"].checkbox-s:checked:not(:active) {
+    background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE0IDE0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im02LjcwNjkgMTAuNjk2Yy0wLjI2MjkzIDAuMzQzMjItMC43ODg4IDAuNDI5MDMtMS4xMzk0IDAuMDg1ODFsLTIuODA0Ni0yLjc0NThjLTAuMzUwNTgtMC4zNDMyMi0wLjM1MDU4LTEuMDI5NyAwLTEuMzcyOXMxLjA1MTctMC4zNDMyMiAxLjQwMjMgMGwxLjg0MDUgMS44MDE5IDMuNjgxMS01LjA2MjVjMC4zNTA1OC0wLjQyOTAzIDAuOTY0MDktMC41MTQ4MyAxLjQwMjMtMC4yNTc0MiAwLjQzODIyIDAuMzQzMjIgMC41MjU4NyAwLjk0Mzg2IDAuMjYyOTMgMS4zNzI5eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==");
+}
+
+.browser-style > input[type="checkbox"].checkbox-xs:checked,
+.browser-style > input[type="checkbox"].checkbox-xs:checked:hover,
+.browser-style.hover > input[type="checkbox"].checkbox-xs:checked:not(:active),
+.browser-style > input[type="checkbox"].checkbox-xs:checked:hover:active,
+.browser-style.pressed > input[type="checkbox"].checkbox-xs:checked:not(:active) {
+    background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTMiIGhlaWdodD0iMTMiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDEzIDEzIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im0zLjE5NTMgNi44NTE2IDIuMzEyNSAyLjkwNjIgNC4yOTY5LTYuNTE1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS43NDk5Ii8+PC9zdmc+");
+}
+
+.browser-style > input[type="radio"]:hover:active:not(:checked):not(:disabled),
+.browser-style.pressed > input[type="radio"]:hover:active:not(:checked):not(:disabled) {
+    border-width: 2px;
+}
+
+.browser-style > input[type="radio"]:checked,
+.browser-style > input[type="radio"]:checked:hover,
+.browser-style.hover > input[type="radio"]:checked:not(:active),
+.browser-style > input[type="radio"]:checked:hover:active,
+.browser-style.pressed > input[type="radio"]:checked:not(:active) {
+    background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE2IDE2IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxlbGxpcHNlIHRyYW5zZm9ybT0ic2NhbGUoLTEsMSkiIGN4PSItOCIgY3k9IjgiIHJ4PSI2LjUiIHJ5PSI2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+");
+}
+
+.browser-style > input[type="radio"]:checked {
+    border-color: var(--accent-color-border);
+    background-color: var(--accent-color);
+}
+
+body[data-os="mac"] .browser-style > input[type="radio"]:checked {
+    background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iMTYiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDQ4IDE2IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxjaXJjbGUgY3g9IjgiIGN5PSI4IiByPSI4IiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjQiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjgiIHI9IjgiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjgiIHI9IjQiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjgiIHI9IjgiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjgiIHI9IjQiIGZpbGw9IiNmZmYiLz48L3N2Zz4=");
+}
+
+.browser-style > input[type="radio"]:checked:hover,
+.browser-style.hover > input[type="radio"]:checked:not(:active) {
+    background-color: var(--accent-color-hover-bkgd);
+}
+
+.browser-style > input[type="radio"]:checked:hover:not(:disabled) {
+    border-color: var(--accent-color-hover-border);
+}
+
+.browser-style > input[type="radio"]:checked:hover:active,
+.browser-style.pressed > input[type="radio"]:checked:not(:active) {
+    background-color: var(--accent-color-active-bkgd);
+}
+
+.browser-style > input[type="radio"]:checked:hover:active:not(:disabled) {
+    border-color: var(--accent-color-active-border);
+}
+
+button:-moz-focusring:not(:disabled),
+select.browser-style:-moz-focusring:not([size]):not(:disabled),
+.browser-style > input[type="checkbox"]:-moz-focusring:not(:disabled) {
+    box-shadow: 0 0 0 2px var(--accent-color-btn-focus-outline);
+}
+
+button.default:-moz-focusring:not(:disabled),
+.browser-style > input[type="checkbox"]:checked:-moz-focusring:not(:disabled),
+.browser-style > input[type="radio"]:checked:-moz-focusring:not(:disabled) {
+    box-shadow: 0 0 0 2px var(--accent-color-focus-outline);
+}
+
+body:not([data-os="mac"]) .browser-style > input[type="radio"]:checked:-moz-focusring:not(:disabled) {
+    border-color: var(--accent-color-radio-border) !important;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+textarea:focus {
+    border-color: var(--accent-color-tbox-border);
+    box-shadow: 0 0 0 2px var(--accent-color-focus-outline);
+}

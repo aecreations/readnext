@@ -1,0 +1,198 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Styling for the tab container picker custom menu type. */
+
+
+.context-menu-item.ae-cntr-tab-picker-mnu,
+#keybd-cxt-menu .row.ae-cntr-tab-picker-mnu {
+    padding-left: 24px;
+    padding-bottom: 2px;
+    background-color: var(--color-cxtmenu-bkgd) !important;
+    color: var(--color-cxtmenu-text);
+    font-size: 12px;
+    letter-spacing: -0.5px;
+}
+
+#keybd-cxt-menu .row.ae-cntr-tab-picker-mnu {
+    margin-top: 5px;
+}
+
+.ae-cntr-tab-picker-mnu > span > ul,
+.ae-cntr-tab-picker-mnu > div {
+    margin: 0;
+    padding: 4px 0 0 0;
+    list-style: none;
+    display: block;
+    float: none;
+}
+
+.ae-cntr-tab-picker-mnu > span > ul > li,
+.ae-cntr-tab-picker-mnu > div > button {
+    display: inline-block;
+    width: 26px;
+    height: 24px;
+    overflow: hidden;
+    color: transparent;
+}
+
+#keybd-cxt-menu .row.ae-cntr-tab-picker-mnu > div > button {
+    width: 26px;
+    height: 24px;
+    margin-right: 4px;
+    margin-bottom: 3px;
+    padding: 3px 4px;
+    border: 1px solid var(--color-btn-border);
+    border-radius: 4px;
+}
+
+#keybd-cxt-menu .row.ae-cntr-tab-picker-mnu > div > button:-moz-focusring:not(:disabled) {
+    border-color: var(--color-cxtmenu-menuitem-hover-bkgd) !important;
+}
+
+.ae-cntr-tab-picker-mnu .container-tab-btn {
+    margin-right: 4px;
+    padding: 3px 4px;
+    border: 1px solid var(--color-btn-border);
+    border-radius: 4px;
+}
+
+.ae-cntr-tab-picker-mnu .container-tab-btn > .container-tab-btn-icon > img {
+    width: 16px;
+    height: 16px;
+}
+
+.ae-cntr-tab-picker-mnu .container-tab-btn:hover {
+    padding: 3px 4px;
+    background-color: var(--color-cxtmenu-menuitem-hover-bkgd);
+}
+
+.ae-cntr-tab-picker-mnu .container-tab-btn:active {
+    padding: 3px 4px;
+    background-color: var(--color-cxtmenu-menuitem-active-bkgd);
+}
+
+#keybd-cxt-menu .row.ae-cntr-tab-picker-mnu > div > button:active {
+    padding: 4px 5px;
+}
+
+.ae-cntr-tab-picker-mnu .container-tab-btn:active > .container-tab-btn-icon {
+    filter: contrast(0%);  /* Changes color to grey. */
+}
+
+/* Setting container tab icon colors using filters. Color values taken from the
+   predefined container colors as shown in Firefox Settings, and filter values
+   are computed from this online tool: https://codepen.io/sosuke/pen/Pjoqqp
+   See also: https://stackoverflow.com/questions/22252472/how-can-i-change-the-color-of-an-svg-element
+ */
+.container-tab-btn-icon.cntr-color-gray {
+    /* #808080 */
+    filter: invert(52%) sepia(13%) saturate(22%) hue-rotate(323deg) brightness(94%) contrast(90%);
+}
+
+.container-tab-btn-icon.cntr-color-yellow {
+    /* #F5A911 */
+    filter: invert(79%) sepia(45%) saturate(4044%) hue-rotate(355deg) brightness(101%) contrast(92%);
+}
+
+.container-tab-btn-icon.cntr-color-orange {
+    /* #F4682A */
+    filter: invert(52%) sepia(71%) saturate(2623%) hue-rotate(342deg) brightness(97%) contrast(97%);
+}
+
+.container-tab-btn-icon.cntr-color-red {
+    /* #EE5670 */
+    filter: invert(44%) sepia(84%) saturate(1556%) hue-rotate(318deg) brightness(97%) contrast(93%);
+}
+
+.container-tab-btn-icon.cntr-color-pink {
+    /* #DC54C0 */
+    filter: invert(65%) sepia(64%) saturate(4985%) hue-rotate(283deg) brightness(91%) contrast(88%);
+}
+
+.container-tab-btn-icon.cntr-color-purple {
+    /* #B964EA */
+    filter: invert(68%) sepia(64%) saturate(6247%) hue-rotate(242deg) brightness(97%) contrast(88%);
+}
+
+.container-tab-btn-icon.cntr-color-violet {
+    /* #774EDD */
+    filter: invert(40%) sepia(94%) saturate(3895%) hue-rotate(241deg) brightness(90%) contrast(93%);
+}
+
+.container-tab-btn-icon.cntr-color-blue {
+    /* #455EE6 */
+    filter: invert(45%) sepia(73%) saturate(5107%) hue-rotate(221deg) brightness(91%) contrast(98%);
+}
+
+.container-tab-btn-icon.cntr-color-cyan {
+    /* #15A2C7 */
+    filter: invert(47%) sepia(92%) saturate(415%) hue-rotate(145deg) brightness(94%) contrast(98%);
+}
+
+.container-tab-btn-icon.cntr-color-green {
+    /* #048465 */
+    filter: invert(29%) sepia(68%) saturate(1547%) hue-rotate(138deg) brightness(98%) contrast(97%);
+}
+
+@media (prefers-color-scheme: dark) {
+    .ae-cntr-tab-picker-mnu .container-tab-btn,
+    #keybd-cxt-menu .row.ae-cntr-tab-picker-mnu > div > button {
+        border-color: var(--color-cxtmenu-border);
+    }
+
+    .ae-cntr-tab-picker-mnu .container-tab-btn:hover {
+        border-color: var(--color-cxtmenu-menuitem-hover-bkgd) !important;
+    }
+
+    .container-tab-btn-icon.cntr-color-gray {
+        /* #E3E2E7 */
+        filter: invert(98%) sepia(6%) saturate(459%) hue-rotate(192deg) brightness(94%) contrast(92%);
+    }
+
+    .container-tab-btn-icon.cntr-color-yellow {
+        /* #F0AA19 */
+        filter: invert(64%) sepia(85%) saturate(720%) hue-rotate(353deg) brightness(102%) contrast(88%);
+    }
+
+    .container-tab-btn-icon.cntr-color-orange {
+        /* #F76726 */
+        filter: invert(44%) sepia(66%) saturate(1467%) hue-rotate(346deg) brightness(100%) contrast(95%);
+    }
+
+    .container-tab-btn-icon.cntr-color-red {
+        /* #EA586E */
+        filter: invert(49%) sepia(87%) saturate(1772%) hue-rotate(316deg) brightness(94%) contrast(96%);
+    }
+
+    .container-tab-btn-icon.cntr-color-pink {
+        /* #DD53C0 */
+        filter: invert(60%) sepia(72%) saturate(3364%) hue-rotate(282deg) brightness(89%) contrast(95%);
+    }
+
+    .container-tab-btn-icon.cntr-color-purple {
+        /* #B567F3 */
+        filter: invert(52%) sepia(70%) saturate(3227%) hue-rotate(237deg) brightness(98%) contrast(95%);
+    }
+
+    .container-tab-btn-icon.cntr-color-violet {
+        /* #774EDF */
+        filter: invert(42%) sepia(98%) saturate(4201%) hue-rotate(241deg) brightness(91%) contrast(92%);
+    }
+
+    .container-tab-btn-icon.cntr-color-blue {
+        /* #5C87FA */
+        filter: invert(46%) sepia(52%) saturate(1059%) hue-rotate(195deg) brightness(102%) contrast(96%);
+    }
+
+    .container-tab-btn-icon.cntr-color-cyan {
+        /* #0CA4C9 */
+        filter: invert(55%) sepia(66%) saturate(3770%) hue-rotate(157deg) brightness(94%) contrast(91%);
+    }
+
+    .container-tab-btn-icon.cntr-color-green {
+        /* #0AB084 */
+        filter: invert(50%) sepia(35%) saturate(3844%) hue-rotate(131deg) brightness(94%) contrast(92%);
+    }
+}

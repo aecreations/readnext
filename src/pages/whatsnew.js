@@ -3,9 +3,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+"use strict";
+
 
 let gWndID, gTabID;
-
 
 // Page initialization
 $(async () => {
@@ -20,6 +21,7 @@ $(async () => {
   $("#link-blog > a").attr("href", aeConst.BLOG_URL);
   $("#link-forum > a").attr("href", aeConst.FORUM_URL);
 
+  $("#donate-btn").on("click", aEvent => { gotoURL(aeConst.DONATE_URL) });
   $("#btn-close").on("click", async (aEvent) => { closePage() });
 
   $("a").on("click", aEvent => {
@@ -35,8 +37,19 @@ $(async () => {
   gTabID = tabs[0].id;
 
   aeInterxn.suppressBrowserContextMenu();
+
+  let useAccentColor = await aePrefs.getPref("useAccentColor");
+  toggleAccentColor(useAccentColor);
+
   browser.runtime.sendMessage({id: "whats-new-pg-opened"});
 });
+
+
+function toggleAccentColor(aIsEnabled)
+{
+  aeVisual.enableAccentColor(aIsEnabled);
+  document.body.dataset.nova = aIsEnabled;
+}
 
 
 function gotoURL(aURL)
@@ -69,5 +82,8 @@ browser.runtime.onMessage.addListener(aMessage => {
       tabID: gTabID,
     };
     return Promise.resolve(resp);
+  }
+  else if (aMessage.id == "toggle-accent-color") {
+    toggleAccentColor(aMessage.isEnabled);
   }
 });

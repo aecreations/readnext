@@ -7,6 +7,7 @@
 @import url("../style/lightbox.css");
 @import url("../style/searchbox.css");
 @import url("../style/contextMenu.css");
+@import url("../style/containerTabPicker.css");
 
 
 :root {
@@ -32,21 +33,21 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-	--color-bkgd: #38383d;
-	--color-main-toolbar-text: #f9f9fa;
-	--color-toolbar-btn-hover-bkgd: #606060;
-	--color-toolbar-btn-active-bkgd: #737373;
-	--color-toolbar-btn-checked-focused: #0a84ff;
-	--color-msgbars-bkgd: #38383d;
-	--color-bkmk-hover-bkgd: #4a4a4f;
-	--color-bkmk-hover-text: #fff;
-	--color-bkmk-active-bkgd: #606060;
-	--color-new-bkmk-bkgd: #008787;
+        --color-bkgd: #1C1B22;
+        --color-main-toolbar-text: #f9f9fa;
+        --color-toolbar-btn-hover-bkgd: #606060;
+        --color-toolbar-btn-active-bkgd: #737373;
+        --color-toolbar-btn-checked-focused: #0a84ff;
+        --color-msgbars-bkgd: #38383d;
+        --color-bkmk-hover-bkgd: #4a4a4f;
+        --color-bkmk-hover-text: #fff;
+        --color-bkmk-active-bkgd: #606060;
+        --color-new-bkmk-bkgd: #008787;
 
-	--url-toolbar-btn-add-link: url("../img/add-link-dk.svg");
-	--url-toolbar-btn-add-link-hover: url("../img/add-link-dk.svg");
-	--url-empty-sidebar-icon: url("../img/add-link-cta-dk.svg");
-	--url-add-link-icon: url("../img/bookmark-dk.svg");
+        --url-toolbar-btn-add-link: url("../img/add-link-dk.svg");
+        --url-toolbar-btn-add-link-hover: url("../img/add-link-dk.svg");
+        --url-empty-sidebar-icon: url("../img/add-link-cta-dk.svg");
+        --url-add-link-icon: url("../img/bookmark.svg");
     }
 }
 
@@ -78,7 +79,6 @@ button, label {
     width: 100%;
     height: var(--toolbar-height);
     padding: 2px 4px 2px 4px;
-    background: var(--color-main-toolbar-bkgd);
     color: var(--color-main-toolbar-text);
 }
 
@@ -89,9 +89,10 @@ button, label {
 
 #add-link {
     height: 24px;
-    margin-right: 4px;
+    margin-right: 8px;
     padding-left: 24px;
     padding-right: 4px;
+    border: 1px solid var(--color-btn-border);
     border-radius: 3.5px;
     background-color: var(--color-main-toolbar-bkgd);
     background-image: var(--url-toolbar-btn-add-link);
@@ -102,10 +103,6 @@ button, label {
 
 #add-link[title] {
     padding-right: 0;
-}
-
-body[data-tbar-fix] #add-link {
-    margin-right: 8px;
 }
 
 #add-link:hover {
@@ -158,22 +155,12 @@ body[data-os="mac"] #bookmark-filter > input[type="radio"] ~ label {
 
 #bookmark-filter > #filter-all ~ label[for="filter-all"] {
     border-radius: 3.5px 0 0 3.5px;
-    margin-right: -2px; /* Not needed in Firefox 132+ */
     border-right-style: none;
 }
 
 #bookmark-filter > #filter-unread ~ label[for="filter-unread"] {
     border-radius: 0 3.5px 3.5px 0;
-    margin-left: -2px; /* Not needed in Firefox 132+ */
     border-left-style: none;
-}
-
-body[data-tbar-fix] #bookmark-filter > #filter-all ~ label[for="filter-all"] {
-    margin-right: unset;
-}
-
-body[data-tbar-fix] #bookmark-filter > #filter-unread ~ label[for="filter-unread"] {
-    margin-left: unset;
 }
 
 #bookmark-filter input[type="radio"][disabled] ~ label {
@@ -193,6 +180,10 @@ body[data-tbar-fix] #bookmark-filter > #filter-unread ~ label[for="filter-unread
 
 #search-box-ctr.focus {
     border-color: #0a84ff;
+}
+
+body[data-nova="true"] #search-box-ctr.focus {
+    border-color: var(--accent-color);
 }
 
 #search-box {
@@ -364,8 +355,8 @@ body[data-tbar-fix] #bookmark-filter > #filter-unread ~ label[for="filter-unread
 
 #add-link-cta {
     height: 32px;
-    padding: 0 12px;
-    border-radius: 3.5px;
+    padding: 0 18px;
+    border-radius: 16px;
 }
 
 #sync-cta {
@@ -383,7 +374,9 @@ body[data-tbar-fix] #bookmark-filter > #filter-unread ~ label[for="filter-unread
 
 #setup-sync {
     height: 24px;
-    border-radius: 3px;
+    padding-left: 12px;
+    padding-right: 12px;
+    border-radius: 12px;
     font-size: 12px !important;
 }
 
@@ -410,7 +403,7 @@ body[data-tbar-fix] #bookmark-filter > #filter-unread ~ label[for="filter-unread
     -webkit-line-clamp: 2;
     overflow: hidden;
 
-    padding: 3px 8px 3px 8px;
+    padding: 4px 8px 4px 8px;
     border: none;
 
     font-size: 12px;
@@ -420,39 +413,70 @@ body[data-tbar-fix] #bookmark-filter > #filter-unread ~ label[for="filter-unread
     line-height: 1.4em;
 }
 
+body[data-nova="true"] .reading-list-item {
+    margin-left: 2px;
+    margin-right: 2px;
+}
+
 .reading-list-item.unread {
     font-weight: bold;
 }
 
 .reading-list-item.focused {
-    padding: 1px 6px 1px 6px;
+    padding: 2px 6px 2px 6px;
     border: 2px solid #45a1ff;
 }
 
 .reading-list-item:hover {
-    padding: 1px 6px 1px 6px;
+    padding: 2px 6px 2px 6px;
     border: 2px solid var(--color-bkmk-hover-bkgd);
     background-color: var(--color-bkmk-hover-bkgd);
     color: var(--color-bkmk-hover-text);
 }
 
 .reading-list-item.focused:hover {
-    padding: 1px 6px 1px 6px;
+    padding: 2px 6px 2px 6px;
     border: 2px solid #45a1ff;   
     background-color: var(--color-bkmk-hover-bkgd);
     color: var(--color-bkmk-hover-text);
 }
 
-.reading-list-item:active {
-    padding: 1px 6px 1px 6px;
+.reading-list-item:active,
+.reading-list-item.context-menu-active,
+.reading-list-item.keybd-cxt-menu-active {
+    padding: 2px 6px 2px 6px;
     border: 2px solid var(--color-bkmk-active-bkgd);
     background-color: var(--color-bkmk-active-bkgd);
 }
 
-.reading-list-item.focused:active {    
-    padding: 1px 6px 1px 6px;
+.reading-list-item.focused:active {
+    padding: 2px 6px 2px 6px;
     border: 2px solid #45a1ff;   
     background-color: var(--color-bkmk-active-bkgd);
+}
+
+body[data-nova="true"] .reading-list-item:hover,
+body[data-nova="true"] .reading-list-item:active,
+body[data-nova="true"] .reading-list-item.context-menu-active,
+body[data-nova="true"] .reading-list-item.keybd-cxt-menu-active {
+    border-radius: 6px;
+}
+
+body[data-nova="true"] .reading-list-item.focused,
+body[data-nova="true"] .reading-list-item.focused:hover,
+body[data-nova="true"] .reading-list-item.focused:active,
+body[data-nova="true"] .reading-list-item.context-menu-active,
+body[data-nova="true"] .reading-list-item.keybd-cxt-menu-active {
+    border-radius: 6px;
+}
+
+body[data-nova="true"] .reading-list-item.focused,
+body[data-nova="true"] .reading-list-item.focused:hover:active {
+    border-color: var(--accent-color-focus-outline);
+}
+
+body[data-nova="true"] .reading-list-item.focused:hover {
+    border-color: var(--accent-color-btn-focus-outline);
 }
 
 .reading-list-item.transient-highlight {
@@ -463,15 +487,21 @@ body[data-tbar-fix] #bookmark-filter > #filter-unread ~ label[for="filter-unread
 
 }
 
+body[data-nova="true"] .reading-list-item.transient-highlight {
+    margin-left: 2px;
+    margin-right: 2px;
+    border-radius: 6px;
+}
+
 @keyframes fadeout {
     0% {
-	background-color: var(--color-new-bkmk-bkgd);
+        background-color: var(--color-new-bkmk-bkgd);
     }
     75% {
-	background-color: transparent;
+        background-color: transparent;
     }
     100% {
-	background-color: transparent;
+        background-color: transparent;
     }
 }
 
@@ -485,6 +515,10 @@ body[data-tbar-fix] #bookmark-filter > #filter-unread ~ label[for="filter-unread
 }
 
 /* jQuery contextMenu CSS overrides */
+.reading-list-cxt-menu {
+    width: 202px !important;
+}
+
 .ae-menuitem {
     letter-spacing: -0.5px;
 }
@@ -613,14 +647,14 @@ body[data-locale="uk"] #customize-dlg {
 
 #keybd-cxt-menu {
     top: 100px;
-    --width: 201px;
+    --width: 202px;
     --height: auto;
 
     margin-top: 1px;
     margin-bottom: 1px;
     padding: 6px 0 6px 0;
     border: 1px solid var(--color-cxtmenu-border);
-    border-radius: 4px;
+    border-radius: 6px;
     box-shadow: 0 2px 5px var(--color-cxtmenu-shadow);
 
     background-color: var(--color-cxtmenu-bkgd);

@@ -4,6 +4,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+"use strict";
+
+
 let aePrefs = {
   // Background script state persistence
   _defaultBkgdState: {
@@ -35,6 +38,9 @@ let aePrefs = {
     autoUpdateUnreadFilter: true,
     defDlgBtnFollowsFocus: false,
     isKauaiVerUp: true,
+    useAccentColor: null,
+    saveFilter: true,
+    filter: aeConst.FILTER_ALL,
 
     // Applicable to Google Drive file host.
     syncFileID: null,
@@ -181,6 +187,20 @@ let aePrefs = {
 
     // Remove deprecated prefs
     await this._removePrefs(aPrefs, ["readingListSliceLength"]);
+  },
+
+  hasKawaiPrefs(aPrefs) {
+    // Version 2.0
+    return ("saveFilter" in aPrefs);
+  },
+
+  async setKawaiPrefs(aPrefs) {
+    let prefs = {
+      useAccentColor: null,
+      saveFilter: true,
+      filter: aeConst.FILTER_ALL,
+    };
+    await this._addPrefs(aPrefs, prefs);
   },
 
 
